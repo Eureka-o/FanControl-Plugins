@@ -1,0 +1,65 @@
+{
+  "id": "rtss-osd",
+  "name": "RTSS OSD",
+  "description": "在 RivaTuner Statistics Server OSD 中显示散热器风扇转速与位置锚点控制",
+  "version": "1.0.0",
+  "runtime": "inproc-dll",
+  "platform": "windows-amd64",
+  "minCoreVersion": "3.0.0",
+  "protocolVersion": 1,
+  "hostApiVersion": 1,
+  "backend": "bin/rtss-osd.dll",
+  "frontend": "ui/index.js",
+  "uiSlot": "settings-panel",
+  "icon": "gauge",
+  "capabilities": ["osd", "fan-telemetry"],
+  "settings": [
+    {
+      "key": "osdActive",
+      "title": "OSD 输出开关",
+      "description": "启用或暂停向 RTSS 共享内存写入风扇信息",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "updateIntervalMs",
+      "title": "刷新间隔",
+      "type": "select",
+      "default": "1000",
+      "options": [
+        { "value": "250", "label": "250 ms" },
+        { "value": "500", "label": "500 ms" },
+        { "value": "1000", "label": "1 s" },
+        { "value": "2000", "label": "2 s" }
+      ]
+    },
+    {
+      "key": "positionMode",
+      "title": "位置控制",
+      "type": "select",
+      "default": "anchor",
+      "options": [
+        { "value": "anchor", "label": "OverlayEditor 锚点" },
+        { "value": "custom", "label": "自定义坐标" }
+      ]
+    },
+    {
+      "key": "positionX",
+      "title": "OSD X 坐标",
+      "type": "number",
+      "default": 0,
+      "min": -1000,
+      "max": 1000,
+      "step": 1
+    },
+    {
+      "key": "positionY",
+      "title": "OSD Y 坐标",
+      "type": "number",
+      "default": 0,
+      "min": -1000,
+      "max": 1000,
+      "step": 1
+    }
+  ]
+}

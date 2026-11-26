@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-11-26T00:00:00Z",
+  "plugins": [
+    {
+      "id": "rtss-osd",
+      "name": "RTSS 屏幕显示",
+      "version": "1.0.0",
+      "description": "轻量进程内扩展：仅向 RTSS 叠加层写入散热器转速，不占用额外常驻进程。",
+      "author": "FanControl Official",
+      "category": "overlay",
+      "runtime": "inproc-dll",
+      "uiSlot": "settings-panel",
+      "platform": "windows-amd64",
+      "minCoreVersion": "3.0.0",
+      "protocolVersion": 1,
+      "hostApiVersion": 1,
+      "capabilities": ["fan-telemetry", "settings-panel"],
+      "restartRequired": true,
+      "downloadUrl": "https://github.com/Eureka-o/FanControl-Plugins/releases/download/rtss-osd-v1.0.0/rtss-osd-windows-amd64.zip",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "size": 102400
+    },
+    {
+      "id": "omen-fan",
+      "name": "HP OMEN 风扇控制",
+      "version": "0.1.0",
+      "description": "惠普暗影精灵笔记本 WMI 风扇曲线与模式控制，独立进程隔离运行并在退出/休眠时恢复原状态。",
+      "author": "FanControl Official",
+      "category": "hardware",
+      "runtime": "sidecar",
+      "uiSlot": "sidebar-page",
+      "platform": "windows-amd64",
+      "minCoreVersion": "3.0.0",
+      "protocolVersion": 1,
+      "hostApiVersion": 1,
+      "capabilities": ["status", "fan-control", "power-mode"],
+      "restartRequired": false,
+      "downloadUrl": "https://github.com/Eureka-o/FanControl-Plugins/releases/download/omen-fan-v0.1.0/omen-fan-windows-amd64.zip",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "size": 524288
+    }
+  ],
+  "themes": [
+    {
+      "id": "glacier-sample",
+      "name": "Glacier Sample",
+      "version": "1.0.0",
+      "base": "dark",
+      "layer": "advanced",
+      "author": "FanControl Official",
+      "description": "示例主题包结构，展示 catalog.json 主题字段。",
+      "minCoreVersion": "3.0.0",
+      "downloadUrl": "https://github.com/Eureka-o/FanControl-Plugins/releases/download/theme-glacier-sample-v1.0.0/glacier-sample-v1.0.0.zip",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "size": 40960
+    }
+  ]
+}

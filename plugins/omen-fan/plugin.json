@@ -1,0 +1,40 @@
+{
+  "id": "omen-fan",
+  "name": "HP OMEN",
+  "description": "HP OMEN 笔记本双风扇独立曲线、手动调速、一键强冷与硬件状态控制插件",
+  "version": "1.0.0",
+  "runtime": "sidecar",
+  "platform": "windows-amd64",
+  "minCoreVersion": "3.0.0",
+  "protocolVersion": 1,
+  "hostApiVersion": 1,
+  "backend": "backend/omen-fan-driver.exe",
+  "frontend": "ui/index.js",
+  "style": "ui/index.css",
+  "uiSlot": "sidebar-page",
+  "icon": "ui/assets/omen.png",
+  "capabilities": ["status", "fan-control", "system-telemetry"],
+  "settings": [
+    {
+      "key": "restoreBiosOnExit",
+      "title": "退出或休眠时自动恢复 BIOS 控制",
+      "description": "插件停止、系统休眠或退出前自动关闭定速与强冷，还原为均衡自动调速",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "dryRunWrites",
+      "title": "安全空跑模式（不写入硬件）",
+      "description": "仅生成并记录 BIOS WMI 控制指令帧，不实际下发硬件写操作",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "key": "simulationMode",
+      "title": "强制模拟预览模式",
+      "description": "即使当前设备支持 OMEN WMI，也使用本地模拟状态用于界面预览或验证",
+      "type": "boolean",
+      "default": false
+    }
+  ]
+}

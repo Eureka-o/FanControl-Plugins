@@ -1,0 +1,66 @@
+{
+    "schemaVersion":  1,
+    "updatedAt":  "2026-11-26T16:51:49Z",
+    "plugins":  [
+                    {
+                        "id":  "rtss-osd",
+                        "name":  "RTSS OSD",
+                        "description":  "在 RivaTuner Statistics Server OSD 中显示散热器风扇转速与位置锚点控制",
+                        "version":  "1.0.0",
+                        "category":  "telemetry",
+                        "runtime":  "inproc-dll",
+                        "uiSlot":  "settings-panel",
+                        "platform":  "windows-amd64",
+                        "minCoreVersion":  "3.0.0",
+                        "protocolVersion":  1,
+                        "hostApiVersion":  1,
+                        "author":  "Eureka-o",
+                        "homepage":  "https://github.com/Eureka-o/FanControl-Plugins",
+                        "downloadUrl":  "https://github.com/Eureka-o/FanControl-Plugins/releases/download/rtss-osd-v1.0.0/rtss-osd-v1.0.0-windows-amd64.zip",
+                        "sha256":  "9acaf2a0c82050f9096fd4edd9193d181c5234884607f0dae66ff30950f491b0",
+                        "size":  37610,
+                        "capabilities":  [
+                                             "osd",
+                                             "fan-telemetry"
+                                         ],
+                        "tags":  [
+                                     "osd",
+                                     "rtss",
+                                     "telemetry"
+                                 ],
+                        "restartRequired":  true
+                    },
+                    {
+                        "id":  "omen-fan",
+                        "name":  "HP OMEN",
+                        "description":  "HP OMEN 笔记本双风扇独立曲线、手动调速、一键强冷与硬件状态控制插件",
+                        "version":  "1.0.0",
+                        "category":  "hardware",
+                        "runtime":  "sidecar",
+                        "uiSlot":  "sidebar-page",
+                        "platform":  "windows-amd64",
+                        "minCoreVersion":  "3.0.0",
+                        "protocolVersion":  1,
+                        "hostApiVersion":  1,
+                        "author":  "Eureka-o",
+                        "homepage":  "https://github.com/Eureka-o/FanControl-Plugins",
+                        "downloadUrl":  "https://github.com/Eureka-o/FanControl-Plugins/releases/download/omen-fan-v1.0.0/omen-fan-v1.0.0-windows-amd64.zip",
+                        "sha256":  "a98cadb6784b7f8ac3018cde0361df3dfe7a3e1d7155ca003ad4f9d4ad91f491",
+                        "size":  1126482,
+                        "capabilities":  [
+                                             "status",
+                                             "fan-control",
+                                             "system-telemetry"
+                                         ],
+                        "tags":  [
+                                     "omen",
+                                     "hp",
+                                     "fan-curve"
+                                 ],
+                        "restartRequired":  false
+                    }
+                ],
+    "themes":  [
+
+               ]
+}
