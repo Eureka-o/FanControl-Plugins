@@ -1,7 +1,8 @@
 ﻿param(
     [string]$ReleaseBaseUrl = "https://github.com/Eureka-o/FanControl-Plugins/releases/download",
     [string]$ThemesSourceDir = "",
-    [string]$ThemeReleaseTag = "themes-v1.0.0"
+    [string]$ThemeReleaseTag = "themes-v1.0.0",
+    [switch]$RefreshReleaseHashes
 )
 
 $ErrorActionPreference = 'Stop'
@@ -26,22 +27,19 @@ $rtssInfo = $rtssOutJson | ConvertFrom-Json
 $omenOutJson = & (Join-Path $repoRoot 'plugins\omen-fan\build.ps1') -OutPackagesDir $packagesDir | Out-String
 $omenInfo = $omenOutJson | ConvertFrom-Json
 
-$prevCatalogMap = @{}
+$prevPluginsMap = @{}
+$prevThemesMap = @{}
 $prevCatalogPath = Join-Path $repoRoot 'catalog.json'
-if (Test-Path -LiteralPath $prevCatalogPath -PathType Leaf) {
+if (-not $RefreshReleaseHashes -and (Test-Path -LiteralPath $prevCatalogPath -PathType Leaf)) {
     try {
         $prevCatalog = Get-Content -LiteralPath $prevCatalogPath -Raw -Encoding UTF8 | ConvertFrom-Json
         foreach ($p in @($prevCatalog.plugins)) {
-            $prevCatalogMap["$($p.id)@$($p.version)"] = $p
+            $prevPluginsMap["$($p.id)@$($p.version)"] = $p
+        }
+        foreach ($t in @($prevCatalog.themes)) {
+            $prevThemesMap["$($t.id)@$($t.version)"] = $t
         }
     } catch {}
-}
-
-$rtssKey = "rtss-osd@$($rtssInfo.Version)"
-$rtssDirty = (& git -C $repoRoot status --short -- plugins/rtss-osd 2>$null | Out-String).Trim()
-if ($prevCatalogMap.ContainsKey($rtssKey) -and [string]::IsNullOrWhiteSpace($rtssDirty)) {
-    $rtssInfo.Sha256 = [string]$prevCatalogMap[$rtssKey].sha256
-    $rtssInfo.Size   = [int64]$prevCatalogMap[$rtssKey].size
 }
 
 $themePackages = @()
@@ -59,17 +57,26 @@ if (Test-Path -LiteralPath $ThemesSourceDir -PathType Container) {
         $packInfo = $packJson | ConvertFrom-Json
         $base = if ($meta.base -eq 'dark') { 'dark' } else { 'light' }
         $layer = if ($meta.layer -eq 'advanced') { 'advanced' } else { 'basic' }
+        $tKey = "$($packInfo.Id)@$($packInfo.Version)"
+        $remoteSha = [string]$packInfo.Sha256
+        $remoteSize = [int64]$packInfo.Size
+        if ($prevThemesMap.ContainsKey($tKey)) {
+            $remoteSha = [string]$prevThemesMap[$tKey].sha256
+            $remoteSize = [int64]$prevThemesMap[$tKey].size
+        }
         $themePackages += [PSCustomObject]@{
-            Id          = [string]$packInfo.Id
-            Name        = [string]$(if ($meta.name) { $meta.name } else { $packInfo.Id })
-            Version     = [string]$packInfo.Version
-            Base        = $base
-            Layer       = $layer
-            Author      = [string]$(if ($meta.author) { $meta.author } else { 'Eureka-o' })
-            Description = [string]$meta.description
-            ZipName     = [System.IO.Path]::GetFileName($packInfo.ZipPath)
-            Sha256      = [string]$packInfo.Sha256
-            Size        = [int64]$packInfo.Size
+            Id           = [string]$packInfo.Id
+            Name         = [string]$(if ($meta.name) { $meta.name } else { $packInfo.Id })
+            Version      = [string]$packInfo.Version
+            Base         = $base
+            Layer        = $layer
+            Author       = [string]$(if ($meta.author) { $meta.author } else { 'Eureka-o' })
+            Description  = [string]$meta.description
+            ZipName      = [System.IO.Path]::GetFileName($packInfo.ZipPath)
+            LocalSha256  = [string]$packInfo.Sha256
+            LocalSize    = [int64]$packInfo.Size
+            RemoteSha256 = $remoteSha
+            RemoteSize   = $remoteSize
         }
     }
 }
@@ -85,6 +92,23 @@ function New-CatalogObject {
     $rtssUrl = if ($Local) { "packages/$rtssZipName" } else { "$ReleaseBaseUrl/rtss-osd-v$($rtssInfo.Version)/$rtssZipName" }
     $omenUrl = if ($Local) { "packages/$omenZipName" } else { "$ReleaseBaseUrl/omen-fan-v$($omenInfo.Version)/$omenZipName" }
 
+    $rtssSha = [string]$rtssInfo.Sha256
+    $rtssSz = [int64]$rtssInfo.Size
+    $omenSha = [string]$omenInfo.Sha256
+    $omenSz = [int64]$omenInfo.Size
+    if (-not $Local) {
+        $rtssKey = "rtss-osd@$($rtssInfo.Version)"
+        if ($prevPluginsMap.ContainsKey($rtssKey)) {
+            $rtssSha = [string]$prevPluginsMap[$rtssKey].sha256
+            $rtssSz = [int64]$prevPluginsMap[$rtssKey].size
+        }
+        $omenKey = "omen-fan@$($omenInfo.Version)"
+        if ($prevPluginsMap.ContainsKey($omenKey)) {
+            $omenSha = [string]$prevPluginsMap[$omenKey].sha256
+            $omenSz = [int64]$prevPluginsMap[$omenKey].size
+        }
+    }
+
     $themeEntries = @()
     foreach ($tp in $themePackages) {
         $themeUrl = if ($Local) { "packages/$($tp.ZipName)" } else { "$ReleaseBaseUrl/$ThemeReleaseTag/$($tp.ZipName)" }
@@ -98,8 +122,8 @@ function New-CatalogObject {
             description    = $tp.Description
             minCoreVersion = '3.0.0'
             downloadUrl    = $themeUrl
-            sha256         = $tp.Sha256
-            size           = $tp.Size
+            sha256         = $(if ($Local) { $tp.LocalSha256 } else { $tp.RemoteSha256 })
+            size           = $(if ($Local) { $tp.LocalSize } else { $tp.RemoteSize })
         }
     }
 
@@ -122,8 +146,8 @@ function New-CatalogObject {
                 author          = 'Eureka-o'
                 homepage        = 'https://github.com/Eureka-o/FanControl-Plugins'
                 downloadUrl     = $rtssUrl
-                sha256          = [string]$rtssInfo.Sha256
-                size            = [int64]$rtssInfo.Size
+                sha256          = $rtssSha
+                size            = $rtssSz
                 capabilities    = @('osd', 'fan-telemetry')
                 tags            = @('osd', 'rtss', 'telemetry')
                 restartRequired = $true
@@ -143,8 +167,8 @@ function New-CatalogObject {
                 author          = 'Eureka-o'
                 homepage        = 'https://github.com/Eureka-o/FanControl-Plugins'
                 downloadUrl     = $omenUrl
-                sha256          = [string]$omenInfo.Sha256
-                size            = [int64]$omenInfo.Size
+                sha256          = $omenSha
+                size            = $omenSz
                 capabilities    = @('status', 'fan-control', 'system-telemetry', 'power-control')
                 tags            = @('omen', 'hp', 'fan-curve')
                 restartRequired = $false
