@@ -1,6 +1,6 @@
 {
     "schemaVersion":  1,
-    "updatedAt":  "2026-11-26T16:51:49Z",
+    "updatedAt":  "2026-11-26T16:58:20Z",
     "plugins":  [
                     {
                         "id":  "rtss-osd",
@@ -17,7 +17,7 @@
                         "author":  "Eureka-o",
                         "homepage":  "https://github.com/Eureka-o/FanControl-Plugins",
                         "downloadUrl":  "https://github.com/Eureka-o/FanControl-Plugins/releases/download/rtss-osd-v1.0.0/rtss-osd-v1.0.0-windows-amd64.zip",
-                        "sha256":  "9acaf2a0c82050f9096fd4edd9193d181c5234884607f0dae66ff30950f491b0",
+                        "sha256":  "4849d24fccd9299e4dc5b68e9b9ba20cbbd63221e041caadb466925e6c587b2c",
                         "size":  37610,
                         "capabilities":  [
                                              "osd",
@@ -45,8 +45,8 @@
                         "author":  "Eureka-o",
                         "homepage":  "https://github.com/Eureka-o/FanControl-Plugins",
                         "downloadUrl":  "https://github.com/Eureka-o/FanControl-Plugins/releases/download/omen-fan-v1.0.0/omen-fan-v1.0.0-windows-amd64.zip",
-                        "sha256":  "a98cadb6784b7f8ac3018cde0361df3dfe7a3e1d7155ca003ad4f9d4ad91f491",
-                        "size":  1126482,
+                        "sha256":  "52f5c0dcb7fa2c095ce3bd9155764d7c036f54fc2d07a4e7fa2952cef56c6bc8",
+                        "size":  1141885,
                         "capabilities":  [
                                              "status",
                                              "fan-control",

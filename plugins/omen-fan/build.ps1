@@ -23,6 +23,14 @@ if (-not (Test-Path -LiteralPath $gcc)) {
     $gcc = $gccCmd.Source
 }
 
+$gopathValue = (& go env GOPATH 2>$null)
+if (-not [string]::IsNullOrWhiteSpace($gopathValue)) {
+    $gopathBin = Join-Path $gopathValue.Trim() 'bin'
+    if ($env:PATH -notlike "*$gopathBin*") {
+        $env:PATH = "$gopathBin;$env:PATH"
+    }
+}
+
 $env:CGO_ENABLED = '1'
 $env:CC = $gcc
 if ($env:PATH -notlike "*$mingwBin*") {
@@ -40,12 +48,20 @@ try {
     if ($LASTEXITCODE -ne 0) {
         throw "omen-fan backend tests failed (exit $LASTEXITCODE)"
     }
+    $winresJson = Join-Path $backendDir 'winres\winres.json'
+    if (Test-Path -LiteralPath $winresJson) {
+        & go-winres make --in winres/winres.json --out rsrc --arch amd64 | Out-Host
+        if ($LASTEXITCODE -ne 0) {
+            throw "go-winres failed for omen-fan (exit $LASTEXITCODE)"
+        }
+    }
     $exeOut = Join-Path $stageDir 'backend\omen-fan-driver.exe'
     & go build -buildvcs=false -trimpath -ldflags '-s -w' -o $exeOut . | Out-Host
     if ($LASTEXITCODE -ne 0) {
         throw "Failed to build omen-fan-driver.exe (exit $LASTEXITCODE)"
     }
 } finally {
+    Remove-Item -LiteralPath (Join-Path $backendDir 'rsrc_windows_*.syso') -Force -ErrorAction SilentlyContinue
     Pop-Location
 }
 
