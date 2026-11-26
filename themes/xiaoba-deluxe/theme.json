@@ -1,0 +1,11 @@
+{
+  "$comment": "FanControl custom theme manifest. This upgraded theme is intentionally separate from the built-in xiaoba theme.",
+  "id": "xiaoba-deluxe",
+  "name": "小八 Plus",
+  "base": "light",
+  "layer": "advanced",
+  "contract": "fancontrol/v1",
+  "author": "FanControl",
+  "version": "1.0.15",
+  "description": "小八升级版主题。保留蓝白角色气质，使用更柔和的纸感层级、贴纸装饰和本地可携带素材。"
+}

@@ -1,6 +1,6 @@
 {
     "schemaVersion":  1,
-    "updatedAt":  "2026-11-26T17:38:19Z",
+    "updatedAt":  "2026-11-26T18:33:08Z",
     "plugins":  [
                     {
                         "id":  "rtss-osd",
@@ -71,7 +71,7 @@
                        "author":  "FanControl",
                        "description":  "Dark Night City theme with cyberpunk yellow, cyan HUD lines, magenta glitch accents, and an embedded portable hero image.",
                        "minCoreVersion":  "3.0.0",
-                       "downloadUrl":  "https://github.com/Eureka-o/FanControl-Plugins/releases/download/themes-v1.0.0/cyberpunk2077-v1.2.1.zip",
+                       "downloadUrl":  "https://github.com/Eureka-o/FanControl-Plugins/releases/download/themes-v1.1.0/cyberpunk2077-v1.2.1.zip",
                        "sha256":  "afb9ad5aeb0d96c30cb2e2b89e9e17169fe2b3ac4a690c9384bebbf380e8c988",
                        "size":  79235
                    },
@@ -84,7 +84,7 @@
                        "author":  "FanControl",
                        "description":  "Doro pearl bridal theme with ivory surfaces, champagne accents, and soft lavender details.",
                        "minCoreVersion":  "3.0.0",
-                       "downloadUrl":  "https://github.com/Eureka-o/FanControl-Plugins/releases/download/themes-v1.0.0/doro-v1.2.0.zip",
+                       "downloadUrl":  "https://github.com/Eureka-o/FanControl-Plugins/releases/download/themes-v1.1.0/doro-v1.2.0.zip",
                        "sha256":  "b424ca4ff47ba82d9121c58f926c054d50afa19b2b9741e456bc1842373dd123",
                        "size":  54758
                    },
@@ -97,7 +97,7 @@
                        "author":  "FanControl",
                        "description":  "A dark premium Dune-inspired theme with a continuous desert curtain, transparent glass surfaces, bronze edges, and flowing-sand progress bars.",
                        "minCoreVersion":  "3.0.0",
-                       "downloadUrl":  "https://github.com/Eureka-o/FanControl-Plugins/releases/download/themes-v1.0.0/dune-v1.0.10.zip",
+                       "downloadUrl":  "https://github.com/Eureka-o/FanControl-Plugins/releases/download/themes-v1.1.0/dune-v1.0.10.zip",
                        "sha256":  "c0d50ab0dca5389698c20b5432e5b08ef9f625342d2f64b1d02d849e160f07fd",
                        "size":  64008
                    },
@@ -110,7 +110,7 @@
                        "author":  "FanControl",
                        "description":  "FanControl 的冰川科技高级主题，采用凌波丽轻机甲幕布与统一玻璃组件。",
                        "minCoreVersion":  "3.0.0",
-                       "downloadUrl":  "https://github.com/Eureka-o/FanControl-Plugins/releases/download/themes-v1.0.0/fancontrol-classic-v2.3.0.zip",
+                       "downloadUrl":  "https://github.com/Eureka-o/FanControl-Plugins/releases/download/themes-v1.1.0/fancontrol-classic-v2.3.0.zip",
                        "sha256":  "273cee40261b26a1851f95e6ac8d268b6d7ff3bf76be1fafccd6885309093198",
                        "size":  42349
                    },
@@ -123,35 +123,35 @@
                        "author":  "FanControl",
                        "description":  "奶油棕色的耄耋主题，沿用小八主题结构，使用透明猫图与低对比撕裂痕浮动元素。",
                        "minCoreVersion":  "3.0.0",
-                       "downloadUrl":  "https://github.com/Eureka-o/FanControl-Plugins/releases/download/themes-v1.0.0/maodie-v1.2.0.zip",
+                       "downloadUrl":  "https://github.com/Eureka-o/FanControl-Plugins/releases/download/themes-v1.1.0/maodie-v1.2.0.zip",
                        "sha256":  "982dbfedb06aaf3eb4b6be77a40068dc80b5958a3f764403030e3e7365acc27f",
                        "size":  28610
                    },
                    {
                        "id":  "miku-01",
                        "name":  "Hatsune Miku / Digital Stage",
-                       "version":  "1.3.11",
+                       "version":  "1.3.12",
                        "base":  "light",
                        "layer":  "advanced",
                        "author":  "FanControl",
                        "description":  "A digital-stage Miku theme with a local rounded Xiaolai UI font, translucent surfaces, and quiet interaction feedback.",
                        "minCoreVersion":  "3.0.0",
-                       "downloadUrl":  "https://github.com/Eureka-o/FanControl-Plugins/releases/download/themes-v1.0.0/miku-01-v1.3.11.zip",
-                       "sha256":  "6f85aea29f5a3c80fbd013333c54babc88470d70894ebd86b78a077a45889898",
-                       "size":  295637
+                       "downloadUrl":  "https://github.com/Eureka-o/FanControl-Plugins/releases/download/themes-v1.1.0/miku-01-v1.3.12.zip",
+                       "sha256":  "f41ba6b11a5e32ce25d5dbdc5121cf81a4e760f01670a4c5023022d3ad92b0c6",
+                       "size":  295411
                    },
                    {
                        "id":  "shinchan",
                        "name":  "蜡笔小新",
-                       "version":  "1.0.10",
+                       "version":  "1.0.11",
                        "base":  "light",
                        "layer":  "advanced",
                        "author":  "FanControl",
                        "description":  "蜡笔小新主题。使用暖奶油底色、红黄蓝蜡笔配色、本地插画和幕布资源，保持便携与兼容。",
                        "minCoreVersion":  "3.0.0",
-                       "downloadUrl":  "https://github.com/Eureka-o/FanControl-Plugins/releases/download/themes-v1.0.0/shinchan-v1.0.10.zip",
-                       "sha256":  "be5b49f0141e651c4d2eb335bf30cb21878f7b810a52c737d534af88de38348f",
-                       "size":  531389
+                       "downloadUrl":  "https://github.com/Eureka-o/FanControl-Plugins/releases/download/themes-v1.1.0/shinchan-v1.0.11.zip",
+                       "sha256":  "00b110ca3479bbd7186cca1d8b4436c6119ff5efee5d0549788ed7118c987b24",
+                       "size":  531529
                    },
                    {
                        "id":  "xiaoba",
@@ -162,22 +162,22 @@
                        "author":  "FanControl",
                        "description":  "蓝白小八主题，使用柔和蓝白配色、圆润纹理与右侧主题插画。",
                        "minCoreVersion":  "3.0.0",
-                       "downloadUrl":  "https://github.com/Eureka-o/FanControl-Plugins/releases/download/themes-v1.0.0/xiaoba-v1.2.0.zip",
+                       "downloadUrl":  "https://github.com/Eureka-o/FanControl-Plugins/releases/download/themes-v1.1.0/xiaoba-v1.2.0.zip",
                        "sha256":  "7ad92224ea19064d055b5b970dfb0ede19ea4729ee85b1321e0c893e823766fb",
                        "size":  34796
                    },
                    {
                        "id":  "xiaoba-deluxe",
                        "name":  "小八 Plus",
-                       "version":  "1.0.14",
+                       "version":  "1.0.15",
                        "base":  "light",
                        "layer":  "advanced",
                        "author":  "FanControl",
                        "description":  "小八升级版主题。保留蓝白角色气质，使用更柔和的纸感层级、贴纸装饰和本地可携带素材。",
                        "minCoreVersion":  "3.0.0",
-                       "downloadUrl":  "https://github.com/Eureka-o/FanControl-Plugins/releases/download/themes-v1.0.0/xiaoba-deluxe-v1.0.14.zip",
-                       "sha256":  "09adcfdbe17b9d8815f6519d6082e13a89030f8aa7d094c037c2779ebe35c9c8",
-                       "size":  299307
+                       "downloadUrl":  "https://github.com/Eureka-o/FanControl-Plugins/releases/download/themes-v1.1.0/xiaoba-deluxe-v1.0.15.zip",
+                       "sha256":  "8bb3bd7c30afb57d3c919b6295ab56a4fa870a4c343abc9fdb8672aeeafd0904",
+                       "size":  299147
                    }
                ]
 }

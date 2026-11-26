@@ -1,0 +1,1332 @@
+/* Doro theme: Porcelain Bridal Rose-Ivory aesthetic (v3.0 full-page polish). */
+
+html[data-theme="doro"] {
+  --background: #fff8fa;
+  --foreground: #312823;
+  --card: #fffefd;
+  --card-foreground: #312823;
+  --muted: #f7eef2;
+  --muted-foreground: #746a62;
+  --border: #e3cfd7;
+  --input: #dccbd3;
+  --ring: #c48aa3;
+  --primary: #cc7f9f;
+  --primary-foreground: #ffffff;
+  --destructive: #ef4444;
+  --scrollbar-thumb: rgba(204, 127, 159, 0.34);
+  --scrollbar-thumb-hover: rgba(182, 109, 141, 0.52);
+  --scrollbar-track: rgba(255, 248, 250, 0.72);
+  --overlay-scrollbar-thumb: linear-gradient(180deg, rgba(204, 127, 159, 0.46), rgba(201, 170, 108, 0.42));
+  --overlay-scrollbar-thumb-hover: linear-gradient(180deg, rgba(182, 109, 141, 0.64), rgba(182, 154, 100, 0.58));
+  --chart-grid: color-mix(in srgb, #efe3e8 60%, transparent);
+  --chart-axis: color-mix(in srgb, #e2cfd7 66%, transparent);
+  --chart-tick: #746a62;
+  --chart-primary: #cc7f9f;
+  --chart-primary-active: #b66d8d;
+  --chart-primary-glow: rgba(204, 127, 159, 0.24);
+  --chart-point-shadow: rgba(204, 127, 159, 0.22);
+  --chart-cpu-temperature: #cc7f9f;
+  --chart-gpu-temperature: #8476bd;
+  --chart-fan-speed: #b69a64;
+  --chart-cpu-power: #75a9c7;
+  --chart-gpu-power: #e4a35b;
+  --chart-stat-label-halo: rgba(255, 254, 253, 0.94);
+  --chart-temperature-indicator: #cc7f9f;
+  --chart-tooltip-bg: rgba(255, 254, 253, 0.98);
+  --chart-tooltip-border: #d9c8aa;
+  --chart-tooltip-shadow: 0 16px 32px -18px rgba(49, 40, 35, 0.24), 0 0 0 1px rgba(204, 127, 159, 0.1);
+  --chart-tooltip-text: #312823;
+  --popover: #fffefd;
+  --popover-foreground: #312823;
+  --secondary: #f6e8ee;
+  --secondary-foreground: #312823;
+  --accent: #f1eaf7;
+  --accent-foreground: #312823;
+  --sidebar: #fffefd;
+  --sidebar-foreground: #312823;
+  --sidebar-primary: #cc7f9f;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f6e8ee;
+  --sidebar-accent-foreground: #312823;
+  --sidebar-border: #e3cfd7;
+  --sidebar-ring: #c48aa3;
+  --mica-content-surface: color-mix(in srgb, var(--background) 92%, var(--card) 8%);
+  --mica-content-border: color-mix(in srgb, var(--border) 84%, var(--card) 16%);
+  --theme-page-home-background: linear-gradient(135deg, rgba(255, 248, 250, 0.92), rgba(248, 247, 251, 0.87));
+  --theme-page-settings-background: linear-gradient(135deg, rgba(255, 254, 253, 0.94), rgba(250, 241, 246, 0.89));
+  --theme-page-curve-background: linear-gradient(135deg, rgba(255, 254, 253, 0.93), rgba(249, 243, 248, 0.88));
+  --theme-card-radius: 1.25rem;
+  --theme-card-inner-radius: 0.875rem;
+  --theme-control-radius: 0.625rem;
+  --theme-card-background:
+    radial-gradient(ellipse at 14% 0%, rgba(255, 255, 255, 0.92), transparent 46%),
+    radial-gradient(ellipse at 92% 100%, rgba(207, 176, 103, 0.06), transparent 40%),
+    linear-gradient(180deg, rgba(255, 254, 253, 0.97) 0%, rgba(252, 245, 248, 0.94) 100%);
+  --theme-card-border: color-mix(in srgb, #e3cfd7 82%, rgba(207, 176, 103, 0.24));
+  --theme-card-shadow:
+    0 16px 34px -26px rgba(49, 40, 35, 0.22),
+    0 2px 8px -4px rgba(204, 127, 159, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --theme-card-hover-border: color-mix(in srgb, #cc7f9f 44%, #d9c8aa);
+  --theme-card-hover-shadow:
+    0 20px 36px -26px rgba(49, 40, 35, 0.24),
+    0 0 0 1px rgba(204, 127, 159, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --theme-card-hover-transform: translateY(-1px);
+  --theme-card-backdrop-filter: blur(10px) saturate(114%);
+  --theme-preview-card-background:
+    radial-gradient(ellipse at 16% 0%, rgba(255, 255, 255, 0.9), transparent 44%),
+    linear-gradient(180deg, rgba(255, 254, 253, 0.96), rgba(251, 244, 248, 0.92));
+  --theme-preview-card-border: color-mix(in srgb, #e3cfd7 82%, rgba(207, 176, 103, 0.22));
+  --theme-preview-card-shadow:
+    0 14px 30px -24px rgba(49, 40, 35, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --theme-preview-card-hover-border: color-mix(in srgb, #cc7f9f 42%, #d9c8aa);
+  --theme-preview-card-hover-shadow:
+    0 18px 34px -24px rgba(49, 40, 35, 0.22),
+    0 0 0 1px rgba(204, 127, 159, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  --theme-tile-background:
+    linear-gradient(180deg, rgba(255, 254, 253, 0.94), rgba(250, 241, 245, 0.84));
+  --theme-tile-border: color-mix(in srgb, #e3cfd7 86%, rgba(207, 176, 103, 0.22));
+  --theme-tile-shadow:
+    0 6px 14px -14px rgba(49, 40, 35, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --theme-tile-hover-shadow:
+    0 10px 20px -16px rgba(49, 40, 35, 0.2),
+    0 0 0 1px rgba(204, 127, 159, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --theme-chart-canvas-background:
+    linear-gradient(180deg, rgba(255, 254, 253, 0.72), rgba(250, 243, 246, 0.45));
+  --theme-chart-canvas-border: rgba(227, 207, 215, 0.72);
+  --theme-chart-canvas-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  --theme-dialog-overlay-background: rgba(49, 40, 35, 0.32);
+  --theme-dialog-overlay-backdrop-filter: blur(4px);
+  --theme-dialog-content-shadow:
+    0 24px 52px -24px rgba(49, 40, 35, 0.28),
+    0 4px 14px -4px rgba(204, 127, 159, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  --theme-dialog-close-hover-background: rgba(204, 127, 159, 0.12);
+  --theme-dialog-close-hover-border: rgba(204, 127, 159, 0.34);
+  --theme-dialog-close-hover-shadow: 0 6px 14px -10px rgba(204, 127, 159, 0.42);
+  --theme-dialog-close-focus-ring: rgba(204, 127, 159, 0.28);
+  --theme-toast-background: linear-gradient(180deg, rgba(255, 254, 253, 0.985), rgba(252, 244, 248, 0.96));
+  --theme-toast-shadow:
+    0 18px 36px -22px rgba(49, 40, 35, 0.26),
+    0 0 0 1px rgba(204, 127, 159, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --theme-toast-backdrop-filter: blur(10px) saturate(114%);
+  --theme-control-hover-border: color-mix(in srgb, #cc7f9f 48%, #d9c8aa);
+  --theme-control-hover-background: linear-gradient(180deg, rgba(255, 254, 253, 0.98), rgba(248, 236, 241, 0.92));
+  --theme-control-hover-shadow: 0 8px 18px -15px rgba(204, 127, 159, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --theme-control-focus-shadow: 0 0 0 3px rgba(204, 127, 159, 0.18);
+  --theme-switch-border: rgba(212, 189, 198, 0.85);
+  --theme-switch-hover-border: color-mix(in srgb, #cc7f9f 58%, transparent);
+  --theme-switch-hover-shadow: 0 0 0 2px rgba(204, 127, 159, 0.12);
+  --theme-switch-checked-border: rgba(182, 109, 141, 0.6);
+  --theme-switch-checked-shadow: 0 0 0 3px rgba(204, 127, 159, 0.16);
+  --theme-switch-checked-hover-shadow: 0 0 0 3px rgba(204, 127, 159, 0.2);
+  --theme-switch-unchecked-background: linear-gradient(180deg, #ede1e6, #f5ecf0);
+  --theme-switch-checked-background: linear-gradient(135deg, #d388a7, #c27193);
+  --theme-switch-thumb-background: #fffefd;
+  --theme-switch-surface-shadow: inset 0 1.5px 3px rgba(49, 40, 35, 0.12), inset 0 -1px 0 rgba(255, 255, 255, 0.65);
+  --theme-switch-thumb-shadow: 0 2px 6px -1px rgba(49, 40, 35, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --doro-hero-image: url("hero.webp");
+  --doro-sakura-blossom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 32'%3E%3Cg fill='%23f7bed2' fill-opacity='.68' stroke='%23cc7f9f' stroke-opacity='.55' stroke-width='.9'%3E%3Cpath d='M16 4c2.1 2.4 2.4 5.8.7 8.4-2.5-.2-4.6-2.2-5-4.7 1.3-1.2 2.8-2.5 4.3-3.7Z'/%3E%3Cpath d='M25.6 9.8c-1.1 3-3.9 4.9-7.1 4.6-1-2.3.1-5.1 2.3-6.6 1.7.4 3.3 1.2 4.8 2Z'/%3E%3Cpath d='M23.5 21.4c-3.1-.3-5.6-2.6-6.2-5.6 2-1.6 4.9-1.2 6.8.6.1 1.8-.1 3.5-.6 5Z'/%3E%3Cpath d='M12.2 22.8c-.6-3.1.9-6.2 3.7-7.4 2.1 1.4 2.6 4.4 1.3 6.7-1.6.6-3.3.9-5 .7Z'/%3E%3Cpath d='M7.4 12.6c2.6-1.8 6-1.4 8.2.9-.7 2.4-3.3 3.9-5.8 3.5-.9-1.4-1.7-2.8-2.4-4.4Z'/%3E%3C/g%3E%3Ccircle cx='16.4' cy='14.6' r='2.1' fill='%23d7b36a' fill-opacity='.85'/%3E%3Cpath d='M29.8 22.2c2.2.2 3.8 1.9 3.6 3.9-1.7.7-3.8-.3-4.2-2 .1-.7.3-1.3.6-1.9Z' fill='%23f9d4e2' fill-opacity='.72'/%3E%3C/svg%3E");
+  --doro-sakura-branch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 44'%3E%3Cpath d='M88 6C68 11 49 16 28 24' fill='none' stroke='%23b68597' stroke-opacity='.34' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M62 14c-6 4-11 9-14 14' fill='none' stroke='%23b68597' stroke-opacity='.28' stroke-width='1.2' stroke-linecap='round'/%3E%3Cg transform='translate(55,4) scale(.78)' fill='%23f7c2d6' fill-opacity='.72' stroke='%23cc7f9f' stroke-opacity='.5' stroke-width='.9'%3E%3Cpath d='M16 4c2.1 2.4 2.4 5.8.7 8.4-2.5-.2-4.6-2.2-5-4.7 1.3-1.2 2.8-2.5 4.3-3.7Z'/%3E%3Cpath d='M25.6 9.8c-1.1 3-3.9 4.9-7.1 4.6-1-2.3.1-5.1 2.3-6.6 1.7.4 3.3 1.2 4.8 2Z'/%3E%3Cpath d='M23.5 21.4c-3.1-.3-5.6-2.6-6.2-5.6 2-1.6 4.9-1.2 6.8.6.1 1.8-.1 3.5-.6 5Z'/%3E%3Cpath d='M12.2 22.8c-.6-3.1.9-6.2 3.7-7.4 2.1 1.4 2.6 4.4 1.3 6.7-1.6.6-3.3.9-5 .7Z'/%3E%3Cpath d='M7.4 12.6c2.6-1.8 6-1.4 8.2.9-.7 2.4-3.3 3.9-5.8 3.5-.9-1.4-1.7-2.8-2.4-4.4Z'/%3E%3Ccircle cx='16.4' cy='14.6' r='2' fill='%23d7b36a' fill-opacity='.88' stroke='none'/%3E%3C/g%3E%3Cg transform='translate(33,18) scale(.56)' fill='%23fad4e2' fill-opacity='.75' stroke='%23cc7f9f' stroke-opacity='.48' stroke-width='1'%3E%3Cpath d='M16 4c2.1 2.4 2.4 5.8.7 8.4-2.5-.2-4.6-2.2-5-4.7 1.3-1.2 2.8-2.5 4.3-3.7Z'/%3E%3Cpath d='M25.6 9.8c-1.1 3-3.9 4.9-7.1 4.6-1-2.3.1-5.1 2.3-6.6 1.7.4 3.3 1.2 4.8 2Z'/%3E%3Cpath d='M23.5 21.4c-3.1-.3-5.6-2.6-6.2-5.6 2-1.6 4.9-1.2 6.8.6.1 1.8-.1 3.5-.6 5Z'/%3E%3Cpath d='M12.2 22.8c-.6-3.1.9-6.2 3.7-7.4 2.1 1.4 2.6 4.4 1.3 6.7-1.6.6-3.3.9-5 .7Z'/%3E%3Cpath d='M7.4 12.6c2.6-1.8 6-1.4 8.2.9-.7 2.4-3.3 3.9-5.8 3.5-.9-1.4-1.7-2.8-2.4-4.4Z'/%3E%3Ccircle cx='16.4' cy='14.6' r='2' fill='%23d7b36a' fill-opacity='.88' stroke='none'/%3E%3C/g%3E%3Cpath d='M21 26c1.9.1 3.3 1.6 3.1 3.4-1.5.6-3.3-.2-3.6-1.8.1-.6.2-1.1.5-1.6Z' fill='%23f7bed2' fill-opacity='.66'/%3E%3C/svg%3E");
+  --doro-champagne: #b69a64;
+  --doro-champagne-soft: rgba(207, 176, 103, 0.22);
+  --doro-rose-hairline: rgba(227, 207, 215, 0.86);
+}
+
+/* ==========================================================================
+ * 1. Shell, Backdrop & Floating Petals
+ * ========================================================================== */
+
+html[data-theme="doro"] .glacier-shell {
+  background:
+    radial-gradient(ellipse at 86% 8%, rgba(204, 127, 159, 0.14), transparent 14rem),
+    radial-gradient(circle at 12% 90%, rgba(117, 169, 199, 0.1), transparent 22rem),
+    radial-gradient(circle at 72% 84%, rgba(155, 124, 205, 0.06), transparent 16rem),
+    linear-gradient(135deg, #fff8fa 0%, #fff3f6 48%, #f8f7fb 100%);
+  isolation: isolate;
+}
+
+html[data-theme="doro"] .glacier-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 7% 12%, rgba(207, 176, 103, 0.1) 0 4.8rem, transparent 5rem),
+    radial-gradient(ellipse at 97% 18%, rgba(204, 127, 159, 0.1) 0 5.4rem, transparent 5.8rem),
+    radial-gradient(ellipse at 18% 82%, rgba(117, 169, 199, 0.08) 0 6rem, transparent 6.4rem),
+    linear-gradient(115deg, transparent 0 48%, rgba(207, 176, 103, 0.04) 48% 49%, transparent 49% 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 90%, transparent 100%);
+}
+
+html[data-theme="doro"] .glacier-shell::after {
+  content: "";
+  position: absolute;
+  inset: -9rem 0 0 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 55%, rgba(204, 127, 159, 0.2) 0 0.22rem, transparent 0.24rem) 6vw 0 / 8rem 14rem,
+    radial-gradient(ellipse at 50% 55%, rgba(204, 127, 159, 0.16) 0 0.18rem, transparent 0.2rem) 28vw -2rem / 9rem 16rem,
+    radial-gradient(ellipse at 50% 55%, rgba(255, 211, 225, 0.22) 0 0.2rem, transparent 0.22rem) 51vw 3rem / 10rem 15rem,
+    radial-gradient(ellipse at 50% 55%, rgba(204, 127, 159, 0.14) 0 0.17rem, transparent 0.19rem) 73vw -1rem / 8.5rem 17rem,
+    radial-gradient(ellipse at 50% 55%, rgba(255, 255, 255, 0.42) 0 0.16rem, transparent 0.18rem) 90vw 2rem / 9rem 13rem;
+  opacity: 0.46;
+  filter: blur(0.1px);
+  transform: translate3d(0, -3rem, 0);
+  animation: doro-petal-fall 15s linear infinite;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 72%, transparent 100%);
+}
+
+html[data-theme="doro"] .glacier-sidebar,
+html[data-theme="doro"] .glacier-shell > section {
+  position: relative;
+  z-index: 1;
+}
+
+/* Keep custom shell corners filled so the native window background never peeks through. */
+html[data-theme="doro"] .glacier-titlebar,
+html[data-theme="doro"] .glacier-content,
+html[data-theme="doro"] .glacier-content-panel,
+html[data-theme="doro"] .glacier-shell > section {
+  border-top-left-radius: 0 !important;
+}
+
+html[data-theme="doro"] .glacier-shell,
+html[data-theme="doro"] .glacier-shell > section {
+  background-color: var(--background) !important;
+}
+
+/* ==========================================================================
+ * 2. TitleBar & Dock (Sidebar)
+ * ========================================================================== */
+
+html[data-theme="doro"] .glacier-shell [data-app-ui="titlebar-home-heading"] > * {
+  border-color: color-mix(in srgb, var(--border) 78%, rgba(207, 176, 103, 0.28));
+  background: linear-gradient(180deg, rgba(255, 254, 253, 0.94), rgba(251, 242, 246, 0.88));
+  color: var(--foreground);
+  box-shadow:
+    0 8px 18px -14px rgba(49, 40, 35, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  background-clip: padding-box;
+}
+
+html[data-theme="doro"] .glacier-shell [data-app-ui="titlebar-status-card"] {
+  border-color: color-mix(in srgb, var(--border) 80%, rgba(207, 176, 103, 0.26));
+  background: linear-gradient(180deg, rgba(255, 254, 253, 0.94), rgba(251, 243, 247, 0.86));
+  color: var(--foreground);
+  box-shadow:
+    0 8px 18px -14px rgba(49, 40, 35, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  background-clip: padding-box;
+}
+
+html[data-theme="doro"] .glacier-shell [data-app-ui="titlebar-window-button"] {
+  color: var(--muted-foreground);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 120ms ease;
+}
+
+html[data-theme="doro"] .glacier-shell [data-app-ui="titlebar-window-button"]:not(:hover) {
+  background: rgba(255, 254, 253, 0.52);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+html[data-theme="doro"] .glacier-shell [data-app-ui="titlebar-window-button"]:not(.hover\:bg-red-500):hover {
+  background: rgba(246, 232, 238, 0.92);
+  color: color-mix(in srgb, var(--primary) 78%, var(--foreground) 22%);
+}
+
+html[data-theme="doro"] .glacier-sidebar {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.78) 0 0.32rem, transparent 0.32rem calc(100% - 0.32rem), rgba(255, 255, 255, 0.54) calc(100% - 0.32rem) 100%),
+    radial-gradient(ellipse at 50% 7%, rgba(204, 127, 159, 0.16), transparent 3.7rem),
+    radial-gradient(ellipse at 44% 94%, rgba(117, 169, 199, 0.13), transparent 4.5rem),
+    linear-gradient(180deg, rgba(255, 254, 253, 0.97), rgba(255, 241, 246, 0.92));
+}
+
+html[data-theme="doro"] .glacier-sidebar::before {
+  content: "";
+  position: absolute;
+  inset: 0.48rem 0.32rem;
+  border: 1px solid rgba(204, 127, 159, 0.16);
+  border-radius: 1.4rem;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 1.2rem, rgba(255, 255, 255, 0.78), transparent 1.8rem),
+    radial-gradient(ellipse at 50% calc(100% - 1rem), rgba(207, 176, 103, 0.14), transparent 2rem),
+    radial-gradient(circle at 0.55rem 0.72rem, rgba(204, 127, 159, 0.18) 0 0.16rem, transparent 0.18rem),
+    radial-gradient(circle at calc(100% - 0.55rem) 0.72rem, rgba(207, 176, 103, 0.16) 0 0.16rem, transparent 0.18rem),
+    radial-gradient(circle at 0.55rem calc(100% - 0.72rem), rgba(117, 169, 199, 0.14) 0 0.16rem, transparent 0.18rem),
+    radial-gradient(circle at calc(100% - 0.55rem) calc(100% - 0.72rem), rgba(155, 124, 205, 0.14) 0 0.16rem, transparent 0.18rem);
+  opacity: 0.9;
+}
+
+html[data-theme="doro"] .glacier-sidebar::after {
+  content: "Doro";
+  position: absolute;
+  bottom: 4.7rem;
+  left: 50%;
+  z-index: 0;
+  transform: translateX(-50%) rotate(-2deg);
+  color: color-mix(in srgb, var(--primary) 50%, transparent);
+  font-family: "Segoe Script", "Vivaldi", "Bradley Hand ITC", cursive;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  writing-mode: vertical-rl;
+}
+
+html[data-theme="doro"] body .glacier-shell .glacier-sidebar > [data-app-ui="sidebar-active-indicator"] {
+  border: 1px solid rgba(204, 127, 159, 0.34) !important;
+  border-radius: 1rem !important;
+  background:
+    radial-gradient(ellipse at 22% 16%, rgba(255, 255, 255, 0.92), transparent 62%),
+    radial-gradient(ellipse at 86% 84%, rgba(207, 176, 103, 0.14), transparent 58%),
+    linear-gradient(145deg, rgba(255, 254, 253, 0.98), rgba(249, 232, 240, 0.92)) !important;
+  box-shadow:
+    0 8px 18px -12px rgba(204, 127, 159, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+}
+
+html[data-theme="doro"] body .glacier-shell .glacier-sidebar button[data-theme-ui="sidebar-item"] {
+  border-radius: 1rem !important;
+  color: var(--muted-foreground);
+}
+
+html[data-theme="doro"] body .glacier-shell .glacier-sidebar button[data-theme-ui="sidebar-item"]:hover {
+  color: color-mix(in srgb, var(--primary) 80%, var(--foreground) 20%) !important;
+}
+
+html[data-theme="doro"] body .glacier-shell .glacier-sidebar button[data-theme-ui="sidebar-item"][aria-selected="true"] {
+  color: color-mix(in srgb, var(--primary) 86%, var(--foreground) 14%) !important;
+}
+
+html[data-theme="doro"] .glacier-sidebar button svg {
+  stroke-width: 2.25;
+}
+
+/* ==========================================================================
+ * 3. Shared Card Surfaces, Boundaries & Base Controls
+ * ========================================================================== */
+
+html[data-theme="doro"] .glacier-shell :is(
+  [data-theme-card]:not([data-theme-card="curve-header"]):not([data-theme-card="curve-editor"]):not(.glacier-stat-tile):not([data-theme-card="settings-overview-temperature"]):not([data-theme-card="settings-overview-device"]):not([data-theme-card="curve-history-summary"]):not([data-theme-card="curve-history-chart"]),
+  [data-theme-ui="setting-section"],
+  [data-theme-card="about-shell"],
+  [data-theme-card="advanced-compatibility-banner"],
+  [data-theme-card="advanced-gate"],
+  .glacier-hero-card,
+  .glacier-metric-card,
+  .glacier-control-card,
+  .glacier-chart-card
+) {
+  background-clip: padding-box;
+  border-color: var(--theme-card-border);
+  border-radius: var(--theme-card-radius);
+  background: var(--theme-card-background);
+  box-shadow: var(--theme-card-shadow);
+  -webkit-backdrop-filter: var(--theme-card-backdrop-filter);
+  backdrop-filter: var(--theme-card-backdrop-filter);
+}
+
+/* Never nest backdrop-filter inside cards or inner tiles. */
+html[data-theme="doro"] .glacier-shell :is(
+  .glacier-stat-tile,
+  [data-theme-ui="setting-subcard"],
+  [data-theme-ui="about-subcard"],
+  [data-theme-ui="curve-prediction-row"],
+  [data-theme-card="settings-overview-temperature"],
+  [data-theme-card="settings-overview-device"],
+  [data-theme-card="curve-history-summary"],
+  [data-theme-card="curve-history-chart"],
+  [data-theme-ui="settings-overview-model"],
+  [data-theme-ui="connection-panel"],
+  [data-theme-ui="compatibility-submenu"],
+  [data-theme-ui="compatibility-submenu-row"],
+  [data-theme-ui="compatibility-nested-row"],
+  [data-theme-ui="compatibility-nested-panel"],
+  [data-theme-ui="hero-actions"]
+) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background-clip: padding-box;
+}
+
+html[data-theme="doro"] .glacier-shell .border-border,
+html[data-theme="doro"] .glacier-shell .border-border\/70,
+html[data-theme="doro"] .glacier-shell .border-border\/75,
+html[data-theme="doro"] .glacier-shell .border-border\/80 {
+  border-color: var(--theme-card-border);
+}
+
+html[data-theme="doro"] .glacier-shell [data-slot="button"] {
+  transition:
+    transform 150ms ease,
+    border-color 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease,
+    color 160ms ease;
+}
+
+html[data-theme="doro"] .glacier-shell [data-slot="button"][data-variant="default"] {
+  border: 1px solid color-mix(in srgb, #b66d8d 48%, #d9c8aa);
+  background: linear-gradient(180deg, #d489a8 0%, #c67697 100%);
+  color: #ffffff;
+  box-shadow:
+    0 8px 18px -12px rgba(204, 127, 159, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+html[data-theme="doro"] .glacier-shell [data-slot="button"][data-variant="default"]:not(:disabled):hover {
+  background: linear-gradient(180deg, #da92b0 0%, #c8799a 100%);
+  box-shadow:
+    0 10px 20px -12px rgba(204, 127, 159, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.52);
+}
+
+html[data-theme="doro"] .glacier-shell [data-slot="button"][data-variant="secondary"] {
+  border: 1px solid rgba(227, 207, 215, 0.9);
+  background: linear-gradient(180deg, rgba(255, 252, 253, 0.98), rgba(246, 232, 238, 0.9));
+  color: var(--foreground);
+  box-shadow:
+    0 4px 12px -10px rgba(49, 40, 35, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+html[data-theme="doro"] .glacier-shell [data-slot="button"][data-variant="secondary"]:not(:disabled):hover {
+  border-color: var(--theme-control-hover-border);
+  background: linear-gradient(180deg, #fffefd, #f3e2e9);
+}
+
+html[data-theme="doro"] .glacier-shell [data-slot="button"][data-variant="outline"] {
+  border-color: color-mix(in srgb, #e3cfd7 88%, rgba(207, 176, 103, 0.24));
+  background: rgba(255, 254, 253, 0.88);
+  color: var(--foreground);
+  box-shadow:
+    0 3px 10px -10px rgba(49, 40, 35, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.86);
+}
+
+html[data-theme="doro"] .glacier-shell [data-slot="button"][data-variant="outline"]:not(:disabled):hover {
+  border-color: var(--theme-control-hover-border);
+  background: var(--theme-control-hover-background);
+  box-shadow: var(--theme-control-hover-shadow);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="select-trigger"] {
+  border-color: color-mix(in srgb, var(--input) 88%, rgba(207, 176, 103, 0.26));
+  border-radius: var(--theme-control-radius);
+  background: linear-gradient(180deg, rgba(255, 254, 253, 0.96), rgba(250, 242, 246, 0.88));
+  color: var(--foreground);
+  box-shadow:
+    0 3px 10px -10px rgba(49, 40, 35, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="select-trigger"]:not(:disabled):hover,
+html[data-theme="doro"] .glacier-shell [data-theme-ui="select-trigger"][data-state="open"] {
+  background: var(--theme-control-hover-background);
+  border-color: var(--theme-control-hover-border);
+  box-shadow: var(--theme-control-hover-shadow);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="select-trigger"]:focus-visible {
+  border-color: var(--theme-control-hover-border);
+  box-shadow: var(--theme-control-focus-shadow);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="switch"] {
+  background: var(--theme-switch-unchecked-background);
+  border-color: var(--theme-switch-border);
+  box-shadow: var(--theme-switch-surface-shadow);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="switch"][data-state="checked"] {
+  background: var(--theme-switch-checked-background) !important;
+  border-color: var(--theme-switch-checked-border);
+  box-shadow: var(--theme-switch-checked-shadow);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="switch-thumb"] {
+  background: var(--theme-switch-thumb-background);
+  box-shadow: var(--theme-switch-thumb-shadow);
+}
+
+html[data-theme="doro"] .glacier-shell input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html[data-theme="doro"] .glacier-shell textarea {
+  border-color: color-mix(in srgb, var(--input) 88%, rgba(207, 176, 103, 0.22));
+  background: rgba(255, 254, 253, 0.94);
+  color: var(--foreground);
+  box-shadow: inset 0 1px 2px rgba(49, 40, 35, 0.05);
+}
+
+html[data-theme="doro"] .glacier-shell input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus-visible,
+html[data-theme="doro"] .glacier-shell textarea:focus-visible {
+  border-color: var(--theme-control-hover-border);
+  box-shadow: var(--theme-control-focus-shadow);
+}
+
+/* ==========================================================================
+ * 4. Home Bento Page ([data-theme-page="status"])
+ * ========================================================================== */
+
+html[data-theme="doro"] .glacier-shell[data-theme-page="status"] [data-theme-ui="hero-brand-mark"] {
+  border-width: 2px !important;
+  border-color: color-mix(in srgb, var(--primary) 34%, white) !important;
+  border-radius: 1.35rem 1.35rem 1.05rem 1.35rem !important;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.88), transparent 1.15rem),
+    radial-gradient(ellipse at 82% 86%, rgba(204, 127, 159, 0.1), transparent 1.1rem),
+    linear-gradient(145deg, rgba(255, 254, 253, 0.98), rgba(255, 242, 247, 0.9)) !important;
+  color: color-mix(in srgb, var(--primary) 82%, #312823 18%) !important;
+  box-shadow:
+    0 7px 0 -5px rgba(204, 127, 159, 0.18),
+    0 14px 20px -24px rgba(49, 40, 35, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88) !important;
+  transform: rotate(-2deg);
+}
+
+html[data-theme="doro"] .glacier-shell[data-theme-page="status"] [data-theme-ui="hero-brand-mark"] svg {
+  stroke-width: 2.45;
+}
+
+html[data-theme="doro"] .glacier-hero-card {
+  min-height: 108px;
+  border-width: 1px;
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(204, 127, 159, 0.13), transparent 18%),
+    radial-gradient(ellipse at 89% 82%, rgba(207, 176, 103, 0.1), transparent 22%),
+    linear-gradient(90deg, rgba(255, 254, 253, 0.98), rgba(255, 248, 250, 0.96) 43%, rgba(255, 242, 247, 0.72)),
+    linear-gradient(135deg, rgba(117, 169, 199, 0.08), transparent 48%);
+}
+
+html[data-theme="doro"] .glacier-hero-content {
+  padding-right: clamp(190px, 23vw, 280px);
+}
+
+html[data-theme="doro"] .glacier-hero-actions {
+  position: relative;
+  z-index: 2;
+  padding: 0.38rem 0.55rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 254, 253, 0.96), rgba(251, 241, 245, 0.92));
+  border: 1px solid color-mix(in srgb, var(--border) 74%, rgba(207, 176, 103, 0.22));
+  box-shadow:
+    0 6px 14px -12px rgba(49, 40, 35, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+html[data-theme="doro"] .glacier-hero-art {
+  top: 0.12rem;
+  right: 0.85rem;
+  bottom: 0;
+  width: clamp(178px, 21vw, 252px);
+  overflow: hidden;
+  border-left: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 100%);
+}
+
+html[data-theme="doro"] .glacier-hero-art .glacier-operator-art,
+html[data-theme="doro"] .glacier-hero-art > .absolute {
+  opacity: 0 !important;
+}
+
+html[data-theme="doro"] .glacier-hero-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--doro-hero-image) 44% bottom / auto 92% no-repeat;
+  z-index: 1;
+}
+
+html[data-theme="doro"] .glacier-hero-art::after {
+  content: "Doro";
+  position: absolute;
+  top: 0.36rem;
+  right: 0.2rem;
+  z-index: 2;
+  padding: 0.08rem 0.44rem 0.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.64);
+  background: linear-gradient(135deg, rgba(255, 254, 253, 0.82), rgba(255, 242, 247, 0.48));
+  color: color-mix(in srgb, var(--primary) 54%, #312823 46%);
+  font-family: "Lucida Handwriting", "Segoe Print", "Comic Sans MS", cursive;
+  font-size: clamp(13px, 1.15vw, 17px);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  opacity: 0.76;
+  text-shadow:
+    0 1px 0 rgba(255, 249, 252, 0.86),
+    0 5px 12px rgba(49, 40, 35, 0.12);
+  transform: rotate(-5deg);
+  transform-origin: top right;
+  pointer-events: none;
+}
+
+html[data-theme="doro"] .glacier-hero-art-label,
+html[data-theme="doro"] .glacier-hero-card > .theme-thrm-only.glacier-hero-art-label,
+html[data-theme="doro"] .glacier-hero-card [class*="glacier-hero-art-label"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+html[data-theme="doro"] .glacier-hero-actions button[role="switch"] {
+  overflow: hidden;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="doro"] .glacier-hero-actions button[role="switch"] > span {
+  box-shadow:
+    0 1px 4px -2px rgba(53, 18, 36, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
+}
+
+html[data-theme="doro"] .glacier-hero-card::before,
+html[data-theme="doro"] .glacier-hero-card::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+html[data-theme="doro"] .glacier-hero-card::before {
+  inset: 0.42rem auto auto 46%;
+  width: 72px;
+  height: 34px;
+  background: var(--doro-sakura-branch) center / contain no-repeat;
+  transform: none;
+  opacity: 0.34;
+}
+
+html[data-theme="doro"] .glacier-hero-card::after {
+  right: 1.1rem;
+  bottom: 0.45rem;
+  width: 22px;
+  height: 20px;
+  background: var(--doro-sakura-blossom) center / contain no-repeat;
+  opacity: 0.3;
+  transform: rotate(14deg);
+}
+
+html[data-theme="doro"] .glacier-shell .glacier-metric-card,
+html[data-theme="doro"] .glacier-shell .glacier-control-card,
+html[data-theme="doro"] .glacier-shell .glacier-chart-card {
+  position: relative;
+  overflow: hidden;
+  border-width: 1px;
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(255, 255, 255, 0.9), transparent 44%),
+    radial-gradient(ellipse at 92% 100%, rgba(207, 176, 103, 0.08), transparent 36%),
+    linear-gradient(135deg, rgba(255, 254, 253, 0.98) 0%, rgba(255, 248, 250, 0.95) 52%, rgba(253, 241, 246, 0.86) 100%);
+}
+
+html[data-theme="doro"] .glacier-shell .glacier-metric-card::before,
+html[data-theme="doro"] .glacier-shell .glacier-control-card::before,
+html[data-theme="doro"] .glacier-shell .glacier-chart-card::before {
+  content: none;
+}
+
+html[data-theme="doro"] .glacier-shell .glacier-metric-card::after,
+html[data-theme="doro"] .glacier-chart-card::after {
+  content: "";
+  position: absolute;
+  top: 0.42rem;
+  right: 0.65rem;
+  bottom: auto;
+  width: 68px;
+  height: 32px;
+  pointer-events: none;
+  background: var(--doro-sakura-branch) right top / contain no-repeat;
+  opacity: 0.46;
+  transform: none;
+}
+
+html[data-theme="doro"] .glacier-metric-card > *,
+html[data-theme="doro"] .glacier-chart-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme="doro"] .glacier-metric-card .metric-header-icon {
+  color: color-mix(in srgb, var(--primary) 78%, #8b73c8 22%);
+  filter:
+    drop-shadow(0 0 4px rgba(217, 120, 160, 0.14))
+    drop-shadow(0 2px 3px rgba(207, 176, 103, 0.1));
+}
+
+html[data-theme="doro"] .glacier-metric-card .metric-header-icon svg {
+  color: currentColor;
+  stroke: currentColor;
+}
+
+html[data-theme="doro"] .glacier-metric-card .semi-gauge-svg path:first-child {
+  stroke: rgba(207, 176, 103, 0.16);
+}
+
+html[data-theme="doro"] .glacier-metric-card .semi-gauge-svg path:last-child {
+  filter: drop-shadow(0 0 8px rgba(217, 120, 160, 0.22));
+}
+
+html[data-theme="doro"] .glacier-metric-card:hover {
+  transform: var(--theme-card-hover-transform);
+  border-color: var(--theme-card-hover-border);
+  box-shadow: var(--theme-card-hover-shadow);
+}
+
+html[data-theme="doro"] .glacier-control-card {
+  padding: 0.85rem;
+}
+
+html[data-theme="doro"] .glacier-shell .glacier-stat-tile {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--theme-tile-border);
+  border-radius: var(--theme-card-inner-radius);
+  background: var(--theme-tile-background);
+  box-shadow: var(--theme-tile-shadow);
+}
+
+html[data-theme="doro"] .glacier-stat-tile::before {
+  content: "";
+  position: absolute;
+  top: 0.35rem;
+  right: 0.42rem;
+  width: 24px;
+  height: 22px;
+  pointer-events: none;
+  border-radius: 0;
+  background: var(--doro-sakura-blossom) center / contain no-repeat;
+  opacity: 0.62;
+}
+
+/* Keep power tiles free of corner stickers over wattage readings. */
+html[data-theme="doro"] .glacier-shell[data-theme-page="status"] :is(
+  [data-theme-card="cpu-power"],
+  [data-theme-card="gpu-power"]
+)::before,
+html[data-theme="doro"] .glacier-shell[data-theme-page="status"] :is(
+  [data-theme-card="cpu-power"],
+  [data-theme-card="gpu-power"]
+)::after {
+  content: none !important;
+  display: none !important;
+}
+
+html[data-theme="doro"] .glacier-shell .glacier-metric-card [data-theme-card].glacier-stat-tile {
+  border-radius: var(--theme-card-inner-radius);
+}
+
+html[data-theme="doro"] .glacier-shell .glacier-metric-card .glacier-stat-tile:hover {
+  transform: none;
+  border-color: var(--theme-card-hover-border);
+  box-shadow: var(--theme-tile-hover-shadow);
+}
+
+html[data-theme="doro"] .glacier-chart-card {
+  min-height: 0;
+}
+
+html[data-theme="doro"] .glacier-shell :is(
+  [data-theme-card="fan-curve-preview"],
+  [data-theme-card="temperature-history"]
+) {
+  background: var(--theme-preview-card-background);
+  border-color: var(--theme-preview-card-border);
+  box-shadow: var(--theme-preview-card-shadow);
+}
+
+html[data-theme="doro"] .glacier-shell :is(
+  [data-theme-card="fan-curve-preview"],
+  [data-theme-card="temperature-history"]
+):hover {
+  border-color: var(--theme-preview-card-hover-border);
+  box-shadow: var(--theme-preview-card-hover-shadow);
+}
+
+html[data-theme="doro"] .glacier-chart-canvas {
+  position: relative;
+  border: 0;
+  border-radius: 0.95rem;
+  background:
+    linear-gradient(115deg, transparent 0 47%, rgba(207, 176, 103, 0.035) 47% 48%, transparent 48% 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(250, 243, 232, 0.14));
+  background-size: 92px 92px, 100% 100%;
+  box-shadow: none;
+}
+
+html[data-theme="doro"] .glacier-shell :is(
+  [data-theme-card="fan-curve-preview"],
+  [data-theme-card="temperature-history"]
+) .glacier-chart-canvas {
+  background: transparent;
+}
+
+html[data-theme="doro"] .glacier-chart-canvas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(217, 120, 160, 0.04), transparent);
+  transform: translateX(-55%);
+  animation: doro-scan 6.2s ease-in-out infinite;
+}
+
+html[data-theme="doro"] .glacier-shell :is(
+  [data-theme-card="connection-empty"],
+  [data-theme-card="monitor-only-entry"]
+) {
+  background: var(--theme-card-background);
+  border-color: var(--theme-card-border);
+  box-shadow: var(--theme-card-shadow);
+}
+
+/* ==========================================================================
+ * 5. Curve Page ([data-theme-page="curve"])
+ * ========================================================================== */
+
+html[data-theme="doro"] .glacier-shell [data-theme-card="curve-header"] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Curve editor corner guard: outer hook is transparent anchor; inner card owns clipping without clip-path. */
+html[data-theme="doro"] .glacier-shell [data-theme-card="curve-editor"] {
+  border-radius: var(--theme-card-radius, 1.25rem) !important;
+  background: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-card="curve-editor"]::before,
+html[data-theme="doro"] .glacier-shell [data-theme-card="curve-editor"]::after {
+  content: none !important;
+  display: none !important;
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-card="curve-editor"] > .relative.rounded-3xl {
+  border-radius: var(--theme-curve-editor-radius, var(--theme-card-radius, 1.25rem)) !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  clip-path: none !important;
+  background-clip: padding-box !important;
+  background-color: transparent !important;
+  background-image: var(--theme-card-background) !important;
+  border-color: var(--theme-card-border) !important;
+  box-shadow: var(--theme-card-shadow) !important;
+  -webkit-backdrop-filter: var(--theme-card-backdrop-filter) !important;
+  backdrop-filter: var(--theme-card-backdrop-filter) !important;
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="curve-editor-toolbar"] {
+  border-bottom-color: rgba(227, 207, 215, 0.72);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="curve-snap-toggle"][aria-pressed="true"] {
+  border-color: rgba(204, 127, 159, 0.52);
+  background: linear-gradient(180deg, rgba(255, 248, 251, 0.96), rgba(246, 228, 236, 0.92));
+  color: #9e4f70;
+  box-shadow: 0 4px 10px -8px rgba(204, 127, 159, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="curve-monotonic-badge"] {
+  border: 1px solid rgba(182, 154, 100, 0.34);
+  background: rgba(252, 243, 224, 0.92);
+  color: #826128;
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="curve-point-tuner"] {
+  border-color: rgba(204, 127, 159, 0.3);
+  background: linear-gradient(180deg, rgba(255, 251, 252, 0.94), rgba(249, 237, 242, 0.88));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="curve-hints"] {
+  border-top-color: rgba(227, 207, 215, 0.72);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-card="curve-manual-gears"] > .grid > button.rounded-xl {
+  border-color: var(--theme-tile-border);
+  border-radius: var(--theme-card-inner-radius);
+  background: var(--theme-tile-background);
+  box-shadow: var(--theme-tile-shadow);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-card="curve-manual-gears"] > .grid > button.rounded-xl:not(:disabled):hover {
+  border-color: var(--theme-control-hover-border);
+  background: var(--theme-control-hover-background);
+  box-shadow: var(--theme-control-hover-shadow);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-card="curve-manual-gears"] > .grid > button.rounded-xl:not([class*="border-border"]) {
+  border-color: rgba(204, 127, 159, 0.56);
+  background: linear-gradient(180deg, rgba(255, 249, 252, 0.98), rgba(247, 229, 237, 0.92));
+  color: #964969;
+  box-shadow:
+    0 8px 16px -14px rgba(204, 127, 159, 0.48),
+    0 0 0 1px rgba(204, 127, 159, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="manual-gear-dot"] {
+  border-color: rgba(204, 127, 159, 0.65);
+  box-shadow: 0 0 0 3px rgba(204, 127, 159, 0.14);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="curve-prediction-row"],
+html[data-theme="doro"] .glacier-shell [data-theme-ui="setting-subcard"],
+html[data-theme="doro"] .glacier-shell [data-theme-card="curve-history-summary"],
+html[data-theme="doro"] .glacier-shell [data-theme-card="curve-history-chart"] {
+  border-color: var(--theme-tile-border);
+  border-radius: var(--theme-card-inner-radius);
+  background: var(--theme-tile-background);
+  box-shadow: var(--theme-tile-shadow);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="learning-bias-tabs"] {
+  border-color: rgba(227, 207, 215, 0.88);
+  background: rgba(244, 230, 236, 0.78);
+  box-shadow: inset 0 1px 2px rgba(49, 40, 35, 0.06);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="learning-bias-tabs"] [role="radio"][aria-checked="true"] {
+  border-color: rgba(204, 127, 159, 0.44);
+  background: linear-gradient(180deg, #fffefd 0%, #fcf4f7 100%);
+  color: #9e4f70;
+  box-shadow:
+    0 4px 10px -6px rgba(49, 40, 35, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+}
+
+/* ==========================================================================
+ * 6. Settings & Advanced Devices Pages ([data-theme-page="control"] & Shared)
+ * ========================================================================== */
+
+html[data-theme="doro"] .glacier-shell [data-theme-card="settings-overview-temperature"],
+html[data-theme="doro"] .glacier-shell [data-theme-card="settings-overview-device"] {
+  border-color: var(--theme-tile-border);
+  border-radius: var(--theme-card-inner-radius);
+  background: var(--theme-tile-background);
+  box-shadow: var(--theme-tile-shadow);
+}
+
+html[data-theme="doro"] .glacier-shell :is(
+  [data-theme-card="settings-overview-temperature"],
+  [data-theme-card="settings-overview-device"]
+).divide-y > :not([hidden]) ~ :not([hidden]) {
+  border-top-color: rgba(227, 207, 215, 0.65);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="settings-overview-model"] {
+  border-color: rgba(204, 127, 159, 0.26);
+  background: linear-gradient(180deg, rgba(255, 254, 253, 0.96), rgba(249, 239, 243, 0.92));
+  color: color-mix(in srgb, var(--foreground) 84%, var(--primary) 16%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="settings-tabs"] {
+  border-color: color-mix(in srgb, var(--border) 86%, rgba(207, 176, 103, 0.24));
+  background: linear-gradient(180deg, rgba(247, 235, 240, 0.88), rgba(242, 227, 234, 0.82));
+  box-shadow:
+    inset 0 1.5px 3px rgba(49, 40, 35, 0.07),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.62);
+}
+
+html[data-theme="doro"] .settings-tab-active-pill {
+  display: block;
+  border: 1px solid rgba(204, 127, 159, 0.36);
+  background:
+    radial-gradient(ellipse at 25% 10%, rgba(255, 255, 255, 0.95), transparent 60%),
+    linear-gradient(180deg, #fffefd 0%, #fcf3f7 100%);
+  box-shadow:
+    0 6px 14px -8px rgba(49, 40, 35, 0.22),
+    0 2px 6px -3px rgba(204, 127, 159, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="settings-tab"][aria-selected="true"] {
+  background: transparent;
+  border-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  transform: none;
+  color: #9e4f70;
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="settings-tab"]:not([aria-selected="true"]) {
+  color: var(--muted-foreground);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="settings-tab"]:not([aria-selected="true"]):hover {
+  background: rgba(255, 254, 253, 0.56);
+  border-color: rgba(204, 127, 159, 0.18);
+  color: var(--foreground);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  transform: none;
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="setting-section-header"] {
+  border-bottom-color: rgba(227, 207, 215, 0.72);
+  background: linear-gradient(180deg, rgba(255, 254, 253, 0.94), rgba(250, 240, 244, 0.66));
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="setting-section"] > .divide-y > :not([hidden]) ~ :not([hidden]) {
+  border-top-color: rgba(227, 207, 215, 0.58);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="setting-section-icon"] {
+  border: 1px solid rgba(204, 127, 159, 0.28);
+  border-radius: var(--theme-control-radius);
+  background: linear-gradient(180deg, #fffefd 0%, #f8eaf0 100%);
+  color: #b66286;
+  box-shadow:
+    0 4px 10px -8px rgba(204, 127, 159, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="setting-row-icon"] {
+  border: 1px solid rgba(227, 207, 215, 0.88);
+  border-radius: var(--theme-control-radius);
+  background: linear-gradient(180deg, #fffefd 0%, #f8eef2 100%);
+  color: #7d5b68;
+  box-shadow:
+    0 3px 8px -8px rgba(49, 40, 35, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+html[data-theme="doro"] .glacier-shell :is(
+  [data-theme-ui="setting-section-icon"],
+  [data-theme-ui="setting-row-icon"]
+)[data-icon-tone="amber"] {
+  border-color: rgba(182, 154, 100, 0.36);
+  background: linear-gradient(180deg, #fffdf9 0%, #f8f0df 100%);
+  color: #9e7834;
+}
+
+html[data-theme="doro"] .glacier-shell :is(
+  [data-theme-ui="setting-section-icon"],
+  [data-theme-ui="setting-row-icon"]
+)[data-icon-tone="purple"] {
+  border-color: rgba(132, 118, 189, 0.3);
+  background: linear-gradient(180deg, #fdfcff 0%, #f2eef9 100%);
+  color: #7263ad;
+}
+
+html[data-theme="doro"] .glacier-shell :is(
+  [data-theme-ui="setting-section-icon"],
+  [data-theme-ui="setting-row-icon"]
+)[data-icon-tone="emerald"] {
+  border-color: rgba(102, 163, 134, 0.3);
+  background: linear-gradient(180deg, #fbfefc 0%, #eaf5ef 100%);
+  color: #428567;
+}
+
+html[data-theme="doro"] .glacier-shell :is(
+  [data-theme-ui="setting-section-icon"],
+  [data-theme-ui="setting-row-icon"]
+)[data-icon-tone="rose"] {
+  border-color: rgba(204, 127, 159, 0.36);
+  background: linear-gradient(180deg, #fffcfd 0%, #f9e8ef 100%);
+  color: #b66286;
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="setting-row"]:hover,
+html[data-theme="doro"] .glacier-shell [data-theme-ui="compatibility-submenu-row"]:hover {
+  background-color: rgba(248, 236, 241, 0.44);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="connection-panel"] {
+  border-color: rgba(227, 207, 215, 0.84);
+  background: linear-gradient(180deg, rgba(255, 253, 252, 0.9), rgba(250, 241, 245, 0.78));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="compatibility-submenu"] {
+  border-top-color: rgba(227, 207, 215, 0.7);
+  background: rgba(249, 239, 243, 0.54);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="compatibility-submenu"] > div > .rounded-2xl {
+  border-color: rgba(227, 207, 215, 0.86);
+  background: rgba(255, 254, 253, 0.92);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="compatibility-nested-row"],
+html[data-theme="doro"] .glacier-shell [data-theme-ui="compatibility-nested-panel"] {
+  border-color: rgba(227, 207, 215, 0.82);
+  background: rgba(255, 252, 253, 0.88);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-card="settings-offline-tip"] {
+  border-color: rgba(182, 154, 100, 0.42);
+  background: linear-gradient(180deg, rgba(255, 251, 241, 0.96), rgba(252, 243, 224, 0.92));
+  color: #795620;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86);
+}
+
+/* Advanced Devices Page */
+html[data-theme="doro"] .glacier-shell [data-theme-card="advanced-compatibility-banner"] .grid > button.rounded-2xl {
+  border-color: var(--theme-tile-border);
+  border-radius: var(--theme-card-inner-radius);
+  background: var(--theme-tile-background);
+  box-shadow: var(--theme-tile-shadow);
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease;
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-card="advanced-compatibility-banner"] .grid > button.rounded-2xl:not(:disabled):hover {
+  border-color: var(--theme-control-hover-border);
+  background: var(--theme-control-hover-background);
+  box-shadow: var(--theme-control-hover-shadow);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-card="advanced-compatibility-banner"] .grid > button.rounded-2xl.text-primary {
+  border-color: rgba(204, 127, 159, 0.56);
+  background: linear-gradient(180deg, rgba(255, 249, 252, 0.98), rgba(247, 231, 238, 0.94));
+  color: #9e4f70;
+  box-shadow:
+    0 8px 18px -14px rgba(204, 127, 159, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-card="advanced-gate"] [data-theme-ui="setting-row-icon"] {
+  border-color: rgba(182, 154, 100, 0.42);
+  background: linear-gradient(180deg, #fffdf8 0%, #fbf0da 100%);
+  color: #9d742b;
+  box-shadow:
+    0 10px 20px -14px rgba(182, 154, 100, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-card="advanced-gate"] [data-theme-ui="setting-subcard"] {
+  border-color: rgba(227, 207, 215, 0.88);
+  border-left-color: #c59b4f;
+  background: linear-gradient(180deg, rgba(255, 253, 249, 0.96), rgba(251, 243, 232, 0.9));
+}
+
+/* ==========================================================================
+ * 7. About Page ([data-theme-page="about"])
+ * ========================================================================== */
+
+html[data-theme="doro"] .glacier-shell [data-theme-card="about-shell"] {
+  background: var(--theme-card-background);
+  border-color: var(--theme-card-border);
+  box-shadow: var(--theme-card-shadow);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="about-subcard"] {
+  border-color: var(--theme-tile-border);
+  border-radius: var(--theme-card-inner-radius);
+  background: var(--theme-tile-background);
+  box-shadow: var(--theme-tile-shadow);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="about-subcard"] .rounded-2xl.border {
+  border-color: rgba(227, 207, 215, 0.82);
+  background: rgba(255, 254, 253, 0.88);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="about-channel-tabs"] {
+  border-color: rgba(227, 207, 215, 0.88);
+  background: linear-gradient(180deg, rgba(246, 232, 238, 0.86), rgba(242, 226, 233, 0.8));
+  box-shadow: inset 0 1px 2px rgba(49, 40, 35, 0.06);
+}
+
+html[data-theme="doro"] .about-channel-active-pill {
+  border: 1px solid rgba(182, 109, 141, 0.45);
+  background: linear-gradient(180deg, #d387a6 0%, #c17091 100%);
+  box-shadow:
+    0 4px 12px -6px rgba(204, 127, 159, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="about-channel-tabs"] button[aria-pressed="false"] {
+  color: var(--muted-foreground);
+}
+
+html[data-theme="doro"] .glacier-shell [data-theme-ui="about-channel-tabs"] button[aria-pressed="false"]:hover {
+  color: var(--foreground);
+}
+
+/* ==========================================================================
+ * 8. Portals: Popovers, Selects, Dialogs, Tooltips & Scrollbars
+ * ========================================================================== */
+
+html[data-theme="doro"] [data-slot="select-content"],
+html[data-theme="doro"] [data-slot="dialog-content"],
+html[data-theme="doro"] [data-theme-ui="sponsor-popover"] {
+  background-clip: padding-box !important;
+  border-color: color-mix(in srgb, #dfc7d0 86%, rgba(207, 176, 103, 0.28)) !important;
+  background: linear-gradient(180deg, rgba(255, 254, 252, 0.985) 0%, rgba(252, 245, 248, 0.98) 100%) !important;
+  color: var(--popover-foreground);
+  box-shadow: var(--theme-dialog-content-shadow) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(124%);
+  backdrop-filter: blur(18px) saturate(124%);
+}
+
+html[data-theme="doro"] [data-slot="dialog-content"] {
+  border-radius: var(--theme-card-radius);
+}
+
+html[data-theme="doro"] [data-slot="select-content"] [role="option"][data-highlighted],
+html[data-theme="doro"] [data-slot="select-content"] [role="option"]:focus {
+  background: rgba(204, 127, 159, 0.14);
+  color: #964969;
+}
+
+html[data-theme="doro"] [data-slot="select-content"] [role="option"][data-state="checked"] {
+  font-weight: 600;
+  color: #9e4f70;
+}
+
+html[data-theme="doro"] [data-slot="dialog-overlay"] {
+  background: var(--theme-dialog-overlay-background);
+  -webkit-backdrop-filter: var(--theme-dialog-overlay-backdrop-filter);
+  backdrop-filter: var(--theme-dialog-overlay-backdrop-filter);
+}
+
+html[data-theme="doro"] [data-slot="dialog-close"] {
+  border-radius: var(--theme-control-radius);
+}
+
+html[data-theme="doro"] [data-theme-ui="history-display-row"] {
+  border-color: rgba(227, 207, 215, 0.84);
+  background: rgba(255, 254, 253, 0.92);
+}
+
+html[data-theme="doro"] [data-theme-ui="sponsor-popover"] .rounded-2xl {
+  border-color: rgba(227, 207, 215, 0.84);
+  background: rgba(255, 254, 253, 0.94);
+}
+
+html[data-theme="doro"] [data-slot="tooltip-content"] {
+  background-clip: padding-box;
+  border-color: color-mix(in srgb, #dfc7d0 84%, rgba(207, 176, 103, 0.3));
+  background: rgba(255, 254, 252, 0.98);
+  color: var(--foreground);
+  box-shadow: 0 12px 24px -14px rgba(49, 40, 35, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+}
+
+html[data-theme="doro"] .glacier-shell {
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+html[data-theme="doro"] *::-webkit-scrollbar-track {
+  background: rgba(255, 248, 250, 0.45);
+  border-radius: 999px;
+}
+
+html[data-theme="doro"] *::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(204, 127, 159, 0.44), rgba(201, 170, 108, 0.38)) !important;
+  border: 2px solid rgba(255, 254, 253, 0.65);
+  border-radius: 999px;
+}
+
+html[data-theme="doro"] *::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(182, 109, 141, 0.62), rgba(182, 154, 100, 0.54)) !important;
+}
+
+html[data-theme="doro"] .app-overlay-scrollbar-thumb {
+  background: var(--overlay-scrollbar-thumb) !important;
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 6px 14px -10px rgba(49, 40, 35, 0.24);
+}
+
+html[data-theme="doro"] .app-overlay-scrollbar-thumb:hover {
+  background: var(--overlay-scrollbar-thumb-hover) !important;
+}
+
+/* ==========================================================================
+ * 9. Keyframes & Responsive / Reduced-Motion Rules
+ * ========================================================================== */
+
+@keyframes doro-scan {
+  0%,
+  58% {
+    transform: translateX(-65%);
+    opacity: 0;
+  }
+  68% {
+    opacity: 0.58;
+  }
+  100% {
+    transform: translateX(65%);
+    opacity: 0;
+  }
+}
+
+@keyframes doro-petal-fall {
+  0% {
+    transform: translate3d(-0.8rem, -5rem, 0);
+  }
+  50% {
+    transform: translate3d(0.6rem, 4rem, 0);
+  }
+  100% {
+    transform: translate3d(-0.6rem, 13rem, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="doro"] .glacier-shell::after,
+  html[data-theme="doro"] .glacier-chart-canvas::before {
+    animation: none;
+  }
+
+  html[data-theme="doro"] .glacier-chart-canvas::before {
+    opacity: 0;
+  }
+
+  html[data-theme="doro"] .glacier-metric-card:hover {
+    transform: none;
+  }
+}
+
+html[data-theme="doro"] .theme-thrm-only {
+  display: block !important;
+}
+
+@media (max-width: 767px) {
+  html[data-theme="doro"] .theme-thrm-only {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  html[data-theme="doro"] .glacier-hero-content {
+    padding-right: 0;
+  }
+
+  html[data-theme="doro"] .glacier-hero-art,
+  html[data-theme="doro"] .glacier-hero-art-label {
+    display: none !important;
+  }
+}

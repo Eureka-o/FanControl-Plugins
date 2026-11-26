@@ -1,8 +1,9 @@
 ﻿param(
     [string]$ReleaseBaseUrl = "https://github.com/Eureka-o/FanControl-Plugins/releases/download",
     [string]$ThemesSourceDir = "",
-    [string]$ThemeReleaseTag = "themes-v1.0.0",
-    [switch]$RefreshReleaseHashes
+    [string]$ThemeReleaseTag = "themes-v1.1.0",
+    [switch]$RefreshReleaseHashes,
+    [switch]$RefreshThemeHashes
 )
 
 $ErrorActionPreference = 'Stop'
@@ -13,11 +14,17 @@ $packagesDir = Join-Path $distRoot 'packages'
 New-Item -ItemType Directory -Path $packagesDir -Force | Out-Null
 
 if ([string]::IsNullOrWhiteSpace($ThemesSourceDir)) {
-    $siblingThemes = [System.IO.Path]::GetFullPath((Join-Path $repoRoot '..\FanControlPortable\themes'))
-    if (Test-Path -LiteralPath $siblingThemes -PathType Container) {
-        $ThemesSourceDir = $siblingThemes
+    $localThemes = Join-Path $repoRoot 'themes'
+    $hasLocalThemes = (Test-Path -LiteralPath $localThemes -PathType Container) -and (@(Get-ChildItem -LiteralPath $localThemes -Directory -ErrorAction SilentlyContinue | Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'theme.json') -PathType Leaf }).Count -gt 0)
+    if ($hasLocalThemes) {
+        $ThemesSourceDir = $localThemes
     } else {
-        $ThemesSourceDir = Join-Path $repoRoot 'themes'
+        $siblingThemes = [System.IO.Path]::GetFullPath((Join-Path $repoRoot '..\FanControlPortable\themes'))
+        if (Test-Path -LiteralPath $siblingThemes -PathType Container) {
+            $ThemesSourceDir = $siblingThemes
+        } else {
+            $ThemesSourceDir = $localThemes
+        }
     }
 }
 
@@ -60,7 +67,7 @@ if (Test-Path -LiteralPath $ThemesSourceDir -PathType Container) {
         $tKey = "$($packInfo.Id)@$($packInfo.Version)"
         $remoteSha = [string]$packInfo.Sha256
         $remoteSize = [int64]$packInfo.Size
-        if ($prevThemesMap.ContainsKey($tKey)) {
+        if (-not $RefreshThemeHashes -and -not $RefreshReleaseHashes -and $prevThemesMap.ContainsKey($tKey)) {
             $remoteSha = [string]$prevThemesMap[$tKey].sha256
             $remoteSize = [int64]$prevThemesMap[$tKey].size
         }

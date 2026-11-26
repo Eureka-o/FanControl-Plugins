@@ -1,0 +1,1191 @@
+/* 小八主题：卡通贴纸风（清新奶油天蓝绘本风）。复制本主题时请同步修改 theme.json 的 id 与下方 data-theme 前缀。 */
+
+html[data-theme="xiaoba"] {
+  --background: #fff8df;
+  --foreground: #4b302a;
+  --card: #fffdf3;
+  --card-foreground: #4b302a;
+  --muted: #e5f6fb;
+  --muted-foreground: #6d635c;
+  --border: #8fc2df;
+  --input: #9fc9df;
+  --ring: #78a9c9;
+  --primary: #73a5c8;
+  --primary-foreground: #ffffff;
+  --destructive: #ef4444;
+  --scrollbar-thumb: color-mix(in srgb, #73a5c8 36%, transparent);
+  --scrollbar-thumb-hover: color-mix(in srgb, #73a5c8 56%, transparent);
+  --scrollbar-track: color-mix(in srgb, #fff8df 78%, transparent);
+  --overlay-scrollbar-thumb: linear-gradient(180deg, rgba(115, 165, 200, 0.56), rgba(143, 194, 223, 0.46));
+  --overlay-scrollbar-thumb-hover: linear-gradient(180deg, rgba(95, 147, 183, 0.74), rgba(115, 165, 200, 0.62));
+  --chart-grid: color-mix(in srgb, #cfeaf1 64%, transparent);
+  --chart-axis: color-mix(in srgb, #a8d2e6 68%, transparent);
+  --chart-tick: #75544c;
+  --chart-primary: #73a5c8;
+  --chart-primary-active: #5f93b7;
+  --chart-primary-glow: rgba(115, 165, 200, 0.34);
+  --chart-cpu-temperature: #73a5c8;
+  --chart-gpu-temperature: #ff96a8;
+  --chart-fan-speed: #8ccfba;
+  --chart-cpu-power: #e0a43b;
+  --chart-gpu-power: #a58ad9;
+  --chart-temperature-indicator: #ff8aa2;
+  --chart-tooltip-bg: rgba(255, 253, 245, 0.98);
+  --chart-tooltip-border: #8fc2df;
+  --chart-tooltip-shadow: 0 14px 28px -16px rgba(75, 48, 42, 0.24), 0 4px 10px -4px rgba(115, 165, 200, 0.16);
+  --chart-tooltip-text: #4b302a;
+  --popover: #fffdf5;
+  --popover-foreground: #4b302a;
+  --secondary: #dff3f8;
+  --secondary-foreground: #4b302a;
+  --accent: #ffe2ea;
+  --accent-foreground: #4b302a;
+  --sidebar: #fffdf4;
+  --sidebar-foreground: #4b302a;
+  --sidebar-primary: #73a5c8;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e5f6fb;
+  --sidebar-accent-foreground: #4b302a;
+  --sidebar-border: #8fc2df;
+  --sidebar-ring: #78a9c9;
+  --mica-content-surface: color-mix(in srgb, var(--background) 92%, var(--card) 8%);
+  --mica-content-border: color-mix(in srgb, var(--border) 86%, var(--card) 14%);
+  --theme-page-home-background: linear-gradient(135deg, rgba(255, 248, 223, 0.92), rgba(229, 246, 251, 0.86));
+  --theme-page-settings-background: linear-gradient(135deg, rgba(255, 253, 243, 0.94), rgba(236, 249, 252, 0.88));
+  --theme-page-curve-background: linear-gradient(135deg, rgba(255, 253, 243, 0.93), rgba(233, 248, 252, 0.88));
+  --theme-card-radius: 1.35rem;
+  --theme-card-inner-radius: 0.975rem;
+  --theme-curve-editor-radius: 1.4rem;
+  --theme-control-radius: 0.75rem;
+  --theme-card-background:
+    radial-gradient(ellipse at 14% 0%, rgba(255, 236, 166, 0.16), transparent 44%),
+    linear-gradient(165deg, rgba(255, 253, 245, 0.96) 0%, rgba(246, 252, 255, 0.94) 55%, rgba(231, 247, 252, 0.9) 100%);
+  --theme-card-border: color-mix(in srgb, #8fc2df 84%, rgba(75, 48, 42, 0.12));
+  --theme-card-shadow:
+    0 14px 30px -24px rgba(75, 48, 42, 0.22),
+    0 3px 10px -6px rgba(115, 165, 200, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --theme-card-hover-border: color-mix(in srgb, #73a5c8 68%, var(--theme-card-border));
+  --theme-card-hover-shadow:
+    0 18px 34px -24px rgba(75, 48, 42, 0.24),
+    0 0 0 1px rgba(115, 165, 200, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --theme-card-hover-transform: translateY(-1px);
+  --theme-card-backdrop-filter: blur(8px) saturate(112%);
+  --theme-preview-card-background:
+    radial-gradient(ellipse at 16% 0%, rgba(255, 236, 166, 0.16), transparent 46%),
+    linear-gradient(165deg, rgba(255, 253, 245, 0.96) 0%, rgba(242, 251, 254, 0.92) 100%);
+  --theme-preview-card-border: color-mix(in srgb, #8fc2df 84%, rgba(75, 48, 42, 0.12));
+  --theme-preview-card-shadow:
+    0 14px 28px -24px rgba(75, 48, 42, 0.2),
+    0 2px 8px -5px rgba(115, 165, 200, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --theme-preview-card-hover-border: color-mix(in srgb, #73a5c8 72%, #8fc2df);
+  --theme-preview-card-hover-shadow:
+    0 16px 30px -22px rgba(75, 48, 42, 0.22),
+    0 0 0 1px rgba(115, 165, 200, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --theme-preview-card-hover-transform: translateY(-1px);
+  --theme-tile-background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(236, 249, 253, 0.78) 100%);
+  --theme-tile-border: color-mix(in srgb, #8fc2df 76%, rgba(75, 48, 42, 0.08));
+  --theme-tile-shadow:
+    0 6px 14px -14px rgba(75, 48, 42, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --theme-tile-hover-shadow:
+    0 10px 18px -14px rgba(75, 48, 42, 0.22),
+    0 0 0 1px rgba(115, 165, 200, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --theme-chart-canvas-background: linear-gradient(180deg, rgba(255, 255, 255, 0.56), rgba(232, 247, 252, 0.26));
+  --theme-chart-canvas-border: color-mix(in srgb, #8fc2df 56%, transparent);
+  --theme-chart-canvas-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.84);
+  --theme-dialog-overlay-background: rgba(75, 48, 42, 0.3);
+  --theme-dialog-overlay-backdrop-filter: blur(5px);
+  --theme-dialog-content-shadow:
+    0 24px 52px -18px rgba(75, 48, 42, 0.26),
+    0 6px 18px -6px rgba(115, 165, 200, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --theme-dialog-close-hover-background: rgba(229, 246, 251, 0.92);
+  --theme-dialog-close-hover-border: #8fc2df;
+  --theme-dialog-close-hover-shadow: 0 2px 6px -2px rgba(115, 165, 200, 0.25);
+  --theme-dialog-close-focus-ring: rgba(115, 165, 200, 0.28);
+  --theme-toast-background: linear-gradient(180deg, rgba(255, 253, 245, 0.985), rgba(241, 250, 253, 0.965));
+  --theme-toast-shadow:
+    0 16px 34px -20px rgba(75, 48, 42, 0.26),
+    0 4px 12px -4px rgba(115, 165, 200, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  --theme-toast-backdrop-filter: blur(10px) saturate(114%);
+  --theme-control-hover-background: linear-gradient(180deg, rgba(255, 254, 249, 0.98), rgba(229, 246, 251, 0.94));
+  --theme-control-hover-border: #73a5c8;
+  --theme-control-hover-shadow: 0 6px 14px -10px rgba(115, 165, 200, 0.34);
+  --theme-control-focus-shadow: 0 0 0 3px rgba(115, 165, 200, 0.2);
+  --theme-switch-border: color-mix(in srgb, #8fc2df 86%, transparent);
+  --theme-switch-hover-border: #73a5c8;
+  --theme-switch-hover-shadow: 0 0 0 2px rgba(115, 165, 200, 0.16);
+  --theme-switch-checked-border: #5f93b7;
+  --theme-switch-checked-shadow: 0 0 0 3px rgba(115, 165, 200, 0.18);
+  --theme-switch-checked-hover-shadow: 0 0 0 3px rgba(115, 165, 200, 0.24);
+  --theme-switch-unchecked-background: linear-gradient(180deg, #fff9e7 0%, #e8f6fb 100%);
+  --theme-switch-checked-background: linear-gradient(180deg, #7db0d4 0%, #679bc0 100%);
+  --theme-switch-thumb-background: #ffffff;
+  --theme-switch-surface-shadow: inset 0 1px 2px rgba(75, 48, 42, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.72);
+  --theme-switch-thumb-shadow: 0 2px 6px -2px rgba(75, 48, 42, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --xiaoba-hero-image: url("hero.webp");
+  --xiaoba-sparkle-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 28'%3E%3Cpath d='M13 3l2.2 6.3L21.5 11.5l-6.3 2.2L13 20l-2.2-6.3L4.5 11.5l6.3-2.2Z' fill='%23f3ca52' fill-opacity='.78' stroke='%23d8a735' stroke-opacity='.55' stroke-width='.9'/%3E%3Cpath d='M24.5 15l1.2 3.3 3.3 1.2-3.3 1.2-1.2 3.3-1.2-3.3-3.3-1.2 3.3-1.2Z' fill='%2373a5c8' fill-opacity='.68'/%3E%3Ccircle cx='24.5' cy='7' r='1.7' fill='%23f39ab0' fill-opacity='.72'/%3E%3C/svg%3E");
+  --xiaoba-cloud-stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 32'%3E%3Cpath d='M18 24h24a6 6 0 0 0 1.2-11.8A8.5 8.5 0 0 0 26.8 9.6 6.2 6.2 0 0 0 18 24Z' fill='%23ffffff' fill-opacity='.82' stroke='%238fc2df' stroke-opacity='.55' stroke-width='1.1'/%3E%3Cpath d='M55 5l1.6 4.4L61 11l-4.4 1.6L55 17l-1.6-4.4L49 11l4.4-1.6Z' fill='%23f3ca52' fill-opacity='.8'/%3E%3Ccircle cx='12' cy='11' r='1.8' fill='%23f39ab0' fill-opacity='.62'/%3E%3C/svg%3E");
+}
+
+/* ============================================================================
+ * Shell Backdrop, TitleBar & Left Storybook Dock
+ * ============================================================================ */
+
+html[data-theme="xiaoba"] .glacier-shell {
+  background:
+    radial-gradient(ellipse at 86% 8%, rgba(255, 227, 126, 0.3), transparent 16rem),
+    radial-gradient(circle at 14% 90%, rgba(177, 218, 168, 0.2), transparent 22rem),
+    radial-gradient(circle at 74% 84%, rgba(255, 151, 170, 0.16), transparent 18rem),
+    linear-gradient(135deg, #fff9e3 0%, #eaf8fc 50%, #d8eff8 100%);
+  isolation: isolate;
+}
+
+html[data-theme="xiaoba"] .glacier-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 5% 12%, rgba(255, 236, 166, 0.28) 0 4.8rem, transparent 5.2rem),
+    radial-gradient(ellipse at 96% 18%, rgba(255, 142, 162, 0.15) 0 5.4rem, transparent 5.8rem),
+    radial-gradient(ellipse at 18% 82%, rgba(139, 207, 186, 0.17) 0 6rem, transparent 6.4rem),
+    linear-gradient(115deg, transparent 0 48%, rgba(115, 165, 200, 0.06) 48% 49%, transparent 49% 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 92%, transparent 100%);
+}
+
+html[data-theme="xiaoba"] .glacier-sidebar,
+html[data-theme="xiaoba"] .glacier-shell > section {
+  position: relative;
+  z-index: 1;
+}
+
+/* TitleBar pills & window buttons */
+html[data-theme="xiaoba"] body .glacier-shell [data-app-ui="titlebar-home-heading"] > *,
+html[data-theme="xiaoba"] body .glacier-shell [data-app-ui="titlebar-status-card"] {
+  border: 1px solid color-mix(in srgb, #8fc2df 72%, rgba(255, 255, 255, 0.8)) !important;
+  background: linear-gradient(180deg, rgba(255, 253, 245, 0.94) 0%, rgba(232, 247, 253, 0.88) 100%) !important;
+  background-clip: padding-box;
+  color: #4b302a;
+  box-shadow:
+    0 6px 14px -12px rgba(75, 48, 42, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+html[data-theme="xiaoba"] body .glacier-shell [data-app-ui="titlebar-window-button"] {
+  border: 1px solid transparent;
+  color: #5c433c;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+html[data-theme="xiaoba"] body .glacier-shell [data-app-ui="titlebar-window-button"]:not(:hover) {
+  background: rgba(255, 253, 245, 0.56);
+  border-color: color-mix(in srgb, #8fc2df 44%, transparent);
+}
+
+html[data-theme="xiaoba"] body .glacier-shell [data-app-ui="titlebar-window-button"]:hover {
+  background: rgba(229, 246, 251, 0.92);
+  border-color: #8fc2df;
+  color: #4b302a;
+}
+
+/* Keep custom shell corners filled so the native window background never peeks through. */
+html[data-theme="xiaoba"] .glacier-titlebar,
+html[data-theme="xiaoba"] .glacier-content,
+html[data-theme="xiaoba"] .glacier-content-panel,
+html[data-theme="xiaoba"] .glacier-shell > section {
+  border-top-left-radius: 0 !important;
+}
+
+html[data-theme="xiaoba"] .glacier-shell,
+html[data-theme="xiaoba"] .glacier-shell > section {
+  background-color: var(--background) !important;
+}
+
+/* Dock */
+html[data-theme="xiaoba"] .glacier-sidebar {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 6%, rgba(255, 236, 166, 0.36), transparent 4rem),
+    radial-gradient(ellipse at 42% 92%, rgba(255, 142, 162, 0.22), transparent 4.4rem),
+    linear-gradient(180deg, rgba(255, 253, 244, 0.97), rgba(229, 246, 251, 0.96)) !important;
+}
+
+html[data-theme="xiaoba"] .glacier-sidebar::before {
+  content: "";
+  position: absolute;
+  inset: 0.5rem 0.375rem;
+  border: 1px solid color-mix(in srgb, #8fc2df 62%, transparent);
+  border-radius: 1.25rem;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 1.2rem, rgba(255, 255, 255, 0.7), transparent 2rem),
+    radial-gradient(ellipse at 50% calc(100% - 1rem), rgba(139, 207, 186, 0.14), transparent 2.2rem);
+  opacity: 0.9;
+}
+
+html[data-theme="xiaoba"] .glacier-sidebar > * {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme="xiaoba"] .glacier-sidebar::after {
+  content: "Chiikawa";
+  position: absolute;
+  bottom: 4.85rem;
+  left: 50%;
+  z-index: 0;
+  transform: translateX(-50%);
+  color: color-mix(in srgb, var(--primary) 46%, transparent);
+  font-family: "Segoe Script", "Bradley Hand ITC", "Comic Sans MS", cursive;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  writing-mode: vertical-rl;
+}
+
+html[data-theme="xiaoba"] body .glacier-shell .glacier-sidebar > [data-app-ui="sidebar-active-indicator"] {
+  border: 1px solid color-mix(in srgb, #73a5c8 56%, white) !important;
+  background:
+    radial-gradient(circle at 22% 22%, rgba(255, 236, 166, 0.38), transparent 1.4rem),
+    radial-gradient(circle at 84% 82%, rgba(255, 142, 162, 0.18), transparent 1.2rem),
+    linear-gradient(145deg, rgba(255, 254, 248, 0.98), rgba(226, 245, 252, 0.94)) !important;
+  box-shadow:
+    0 6px 14px -10px rgba(75, 48, 42, 0.28),
+    0 2px 6px -4px rgba(115, 165, 200, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94) !important;
+}
+
+html[data-theme="xiaoba"] body .glacier-shell .glacier-sidebar button[data-theme-ui="sidebar-item"] {
+  color: #6b534b;
+}
+
+html[data-theme="xiaoba"] body .glacier-shell .glacier-sidebar button[data-theme-ui="sidebar-item"]:hover {
+  color: #4b302a !important;
+}
+
+html[data-theme="xiaoba"] body .glacier-shell .glacier-sidebar button[data-theme-ui="sidebar-item"]:hover [data-app-ui="sidebar-item-icon"] {
+  transform: scale(1.06);
+  color: #558bb3;
+}
+
+html[data-theme="xiaoba"] body .glacier-shell .glacier-sidebar button[data-theme-ui="sidebar-item"][aria-selected="true"] {
+  color: color-mix(in srgb, #558bb3 84%, #4b302a 16%) !important;
+}
+
+html[data-theme="xiaoba"] .glacier-sidebar button svg {
+  stroke-width: 2.25;
+}
+
+/* ============================================================================
+ * Shared Surfaces, Cards & Borders Across All 5 Pages
+ * ============================================================================ */
+
+html[data-theme="xiaoba"] .glacier-shell .bg-card {
+  background: var(--theme-card-background);
+}
+
+html[data-theme="xiaoba"] .glacier-shell .border-border,
+html[data-theme="xiaoba"] .glacier-shell .border-border\/70,
+html[data-theme="xiaoba"] .glacier-shell .border-border\/75,
+html[data-theme="xiaoba"] .glacier-shell .border-border\/80 {
+  border-color: var(--theme-card-border);
+}
+
+html[data-theme="xiaoba"] .glacier-shell .shadow-sm {
+  box-shadow: var(--theme-card-shadow);
+}
+
+html[data-theme="xiaoba"] .glacier-shell :is(
+  [data-theme-card]:not([data-theme-card="curve-header"]):not([data-theme-card="curve-editor"]):not([data-theme-card="cpu-power"]):not([data-theme-card="gpu-power"]):not([data-theme-card="control-mode"]):not([data-theme-card="temperature-state"]):not([data-theme-card="settings-overview-temperature"]):not([data-theme-card="settings-overview-device"]):not([data-theme-card="curve-history-summary"]):not([data-theme-card="curve-history-chart"]),
+  [data-theme-ui="setting-section"],
+  [data-theme-ui="connection-panel"],
+  .glacier-hero-card,
+  .glacier-metric-card,
+  .glacier-control-card,
+  .glacier-chart-card
+) {
+  background-clip: padding-box;
+  border-color: var(--theme-card-border);
+  box-shadow: var(--theme-card-shadow);
+}
+
+/* Inner subcards / tiles: crisp padding-box borders, ZERO nested backdrop-filter */
+html[data-theme="xiaoba"] .glacier-shell :is(
+  .glacier-stat-tile,
+  [data-theme-ui="setting-subcard"],
+  [data-theme-ui="about-subcard"],
+  [data-theme-ui="curve-prediction-row"],
+  [data-theme-card="settings-overview-temperature"],
+  [data-theme-card="settings-overview-device"],
+  [data-theme-card="curve-history-summary"],
+  [data-theme-card="curve-history-chart"]
+) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background-clip: padding-box !important;
+  border-radius: var(--theme-card-inner-radius);
+  border-color: var(--theme-tile-border);
+  background: var(--theme-tile-background);
+  box-shadow: var(--theme-tile-shadow);
+}
+
+/* ============================================================================
+ * Page 1: Home Bento (status)
+ * ============================================================================ */
+
+html[data-theme="xiaoba"] .glacier-shell[data-theme-page="status"] [data-theme-ui="hero-brand-mark"] {
+  border-width: 1.5px !important;
+  border-color: color-mix(in srgb, #73a5c8 56%, white) !important;
+  border-radius: 1.05rem !important;
+  background:
+    radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.88), transparent 1.1rem),
+    linear-gradient(145deg, rgba(255, 253, 243, 0.98), rgba(229, 246, 251, 0.94)) !important;
+  color: color-mix(in srgb, var(--primary) 86%, #4b302a 14%) !important;
+  box-shadow:
+    0 7px 0 -5px rgba(115, 165, 200, 0.24),
+    0 12px 18px -18px rgba(75, 48, 42, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  transform: rotate(-2deg);
+}
+
+html[data-theme="xiaoba"] .glacier-shell[data-theme-page="status"] [data-theme-ui="hero-brand-mark"] svg {
+  stroke-width: 2.35;
+}
+
+html[data-theme="xiaoba"] .glacier-hero-card {
+  min-height: 108px;
+  border-width: 1.5px;
+  background:
+    radial-gradient(circle at 82% 22%, rgba(255, 142, 162, 0.15), transparent 18%),
+    radial-gradient(circle at 88% 80%, rgba(139, 207, 186, 0.2), transparent 22%),
+    linear-gradient(90deg, rgba(255, 253, 245, 0.98), rgba(244, 252, 255, 0.95) 44%, rgba(218, 241, 249, 0.84)),
+    linear-gradient(135deg, rgba(255, 236, 166, 0.22), transparent 48%);
+  background-clip: padding-box;
+}
+
+html[data-theme="xiaoba"] .glacier-hero-content {
+  padding-right: clamp(210px, 26vw, 310px);
+}
+
+html[data-theme="xiaoba"] .glacier-hero-actions {
+  position: relative;
+  z-index: 2;
+  padding: 0.35rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 253, 245, 0.9);
+  border: 1px solid color-mix(in srgb, #8fc2df 64%, transparent);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-theme="xiaoba"] .glacier-hero-actions[data-hero-connected="true"] {
+  padding: 0;
+  background: transparent;
+}
+
+html[data-theme="xiaoba"] .glacier-hero-art {
+  top: 0.1rem;
+  right: 0.8rem;
+  bottom: 0;
+  width: clamp(205px, 25vw, 310px);
+  overflow: hidden;
+  border-left: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 100%);
+}
+
+html[data-theme="xiaoba"] .glacier-hero-art > .absolute {
+  opacity: 0 !important;
+}
+
+html[data-theme="xiaoba"] .glacier-hero-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--xiaoba-hero-image) 56% bottom / auto 92% no-repeat;
+  z-index: 1;
+}
+
+html[data-theme="xiaoba"] .glacier-hero-art::after {
+  content: "Chiikawa";
+  position: absolute;
+  top: 0.34rem;
+  right: 0.22rem;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: color-mix(in srgb, var(--primary) 58%, #4b302a 42%);
+  font-family: "Lucida Handwriting", "Segoe Print", "Comic Sans MS", cursive;
+  font-size: clamp(13px, 1.15vw, 17px);
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 0.015em;
+  line-height: 1;
+  opacity: 0.68;
+  text-shadow:
+    0 1px 0 rgba(255, 253, 243, 0.82),
+    0 5px 12px rgba(75, 48, 42, 0.14);
+  transform: rotate(-4deg);
+  transform-origin: top right;
+  pointer-events: none;
+  z-index: 2;
+}
+
+html[data-theme="xiaoba"] .glacier-hero-art-label,
+html[data-theme="xiaoba"] .glacier-hero-card > .theme-thrm-only.glacier-hero-art-label,
+html[data-theme="xiaoba"] .glacier-hero-card [class*="glacier-hero-art-label"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+html[data-theme="xiaoba"] .glacier-hero-card::before,
+html[data-theme="xiaoba"] .glacier-hero-card::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+html[data-theme="xiaoba"] .glacier-hero-card::before {
+  inset: 0.45rem auto auto 46%;
+  width: 64px;
+  height: 28px;
+  background: var(--xiaoba-cloud-stars) center / contain no-repeat;
+  transform: none;
+  opacity: 0.38;
+}
+
+html[data-theme="xiaoba"] .glacier-hero-card::after {
+  right: 1rem;
+  bottom: 0.45rem;
+  width: 24px;
+  height: 22px;
+  background: var(--xiaoba-sparkle-star) center / contain no-repeat;
+  opacity: 0.4;
+  transform: rotate(-6deg);
+}
+
+html[data-theme="xiaoba"] .glacier-shell .glacier-metric-card,
+html[data-theme="xiaoba"] .glacier-shell .glacier-control-card,
+html[data-theme="xiaoba"] .glacier-shell .glacier-chart-card {
+  position: relative;
+  overflow: hidden;
+  border-width: 1px;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(255, 236, 166, 0.18), transparent 44%),
+    radial-gradient(circle at 90% 100%, rgba(255, 142, 162, 0.08), transparent 44%),
+    linear-gradient(155deg, rgba(255, 253, 245, 0.97) 0%, rgba(246, 252, 255, 0.94) 52%, rgba(229, 246, 251, 0.86) 100%);
+  background-clip: padding-box;
+}
+
+html[data-theme="xiaoba"] .glacier-shell .glacier-metric-card::before,
+html[data-theme="xiaoba"] .glacier-shell .glacier-control-card::before,
+html[data-theme="xiaoba"] .glacier-shell .glacier-chart-card::before {
+  content: none;
+}
+
+html[data-theme="xiaoba"] .glacier-shell .glacier-metric-card::after,
+html[data-theme="xiaoba"] .glacier-shell .glacier-chart-card::after {
+  content: "";
+  position: absolute;
+  top: 0.42rem;
+  right: 0.65rem;
+  bottom: auto;
+  width: 56px;
+  height: 26px;
+  pointer-events: none;
+  background: var(--xiaoba-cloud-stars) right top / contain no-repeat;
+  opacity: 0.46;
+  transform: none;
+}
+
+html[data-theme="xiaoba"] .glacier-metric-card > *,
+html[data-theme="xiaoba"] .glacier-chart-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme="xiaoba"] .glacier-metric-card {
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+html[data-theme="xiaoba"] .glacier-metric-card .metric-header-icon {
+  color: color-mix(in srgb, var(--primary) 82%, var(--foreground) 18%);
+  filter: drop-shadow(0 0 4px rgba(115, 165, 200, 0.16));
+}
+
+html[data-theme="xiaoba"] .glacier-metric-card .metric-header-icon svg {
+  color: currentColor;
+  stroke: currentColor;
+}
+
+html[data-theme="xiaoba"] .glacier-metric-card .semi-gauge-svg path:first-child {
+  stroke: rgba(115, 165, 200, 0.15);
+}
+
+html[data-theme="xiaoba"] .glacier-metric-card .semi-gauge-svg path:last-child {
+  filter: drop-shadow(0 0 6px rgba(115, 165, 200, 0.24));
+}
+
+html[data-theme="xiaoba"] .glacier-metric-card:hover {
+  transform: var(--theme-card-hover-transform);
+  border-color: var(--theme-card-hover-border);
+  box-shadow: var(--theme-card-hover-shadow);
+}
+
+html[data-theme="xiaoba"] .glacier-control-card {
+  padding: 0.85rem;
+}
+
+html[data-theme="xiaoba"] .glacier-stat-tile {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(238, 249, 253, 0.76)),
+    linear-gradient(135deg, rgba(255, 160, 145, 0.08), transparent 48%);
+}
+
+html[data-theme="xiaoba"] .glacier-stat-tile::before {
+  content: "";
+  position: absolute;
+  top: 0.36rem;
+  right: 0.44rem;
+  width: 22px;
+  height: 20px;
+  pointer-events: none;
+  border-radius: 0;
+  background: var(--xiaoba-sparkle-star) center / contain no-repeat;
+  opacity: 0.56;
+}
+
+/* v3.0 Bento power tile invariants */
+html[data-theme="xiaoba"] .glacier-shell[data-theme-page="status"] :is(
+  [data-theme-card="cpu-power"],
+  [data-theme-card="gpu-power"]
+)::before {
+  content: none !important;
+  display: none !important;
+}
+
+html[data-theme="xiaoba"] .glacier-shell .glacier-metric-card .glacier-stat-tile {
+  border-radius: var(--theme-card-inner-radius);
+}
+
+html[data-theme="xiaoba"] .glacier-shell .glacier-metric-card .glacier-stat-tile:hover {
+  transform: none;
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="gpu-idle-note"] {
+  border-color: color-mix(in srgb, #8fc2df 68%, transparent);
+  background: rgba(255, 253, 245, 0.88);
+  color: #6d635c;
+}
+
+html[data-theme="xiaoba"] .glacier-chart-card {
+  min-height: 0;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+html[data-theme="xiaoba"] .glacier-shell .glacier-chart-card:hover {
+  transform: var(--theme-preview-card-hover-transform);
+  border-color: var(--theme-preview-card-hover-border);
+  box-shadow: var(--theme-preview-card-hover-shadow);
+}
+
+html[data-theme="xiaoba"] .glacier-chart-card::after {
+  content: "";
+  position: absolute;
+  right: 1rem;
+  bottom: 0.7rem;
+  width: 68px;
+  height: 26px;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 0 38%, rgba(255, 236, 166, 0.26) 38% 62%, transparent 62%) 8px 8px / 18px 2px no-repeat,
+    linear-gradient(0deg, transparent 0 38%, rgba(255, 236, 166, 0.26) 38% 62%, transparent 62%) 16px 1px / 2px 18px no-repeat,
+    radial-gradient(ellipse at 66% 72%, rgba(255, 255, 255, 0.48) 0 7px, transparent 8px),
+    radial-gradient(ellipse at 84% 72%, rgba(115, 165, 200, 0.12) 0 9px, transparent 10px),
+    radial-gradient(ellipse at 48% 80%, rgba(255, 142, 162, 0.1) 0 5px, transparent 6px);
+  opacity: 0.34;
+  transform: rotate(-5deg);
+}
+
+html[data-theme="xiaoba"] .glacier-chart-canvas {
+  position: relative;
+  border: 0;
+  border-radius: 0.95rem;
+  background:
+    linear-gradient(115deg, transparent 0 47%, rgba(115, 165, 200, 0.03) 47% 48%, transparent 48% 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(230, 245, 253, 0.18));
+  background-size: 92px 92px, 100% 100%;
+  box-shadow: none;
+}
+
+html[data-theme="xiaoba"] .glacier-chart-canvas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(115, 165, 200, 0.05), transparent);
+  transform: translateX(-55%);
+  animation: xiaoba-scan 6.2s ease-in-out infinite;
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-card="connection-empty"] {
+  background: var(--theme-card-background) !important;
+  border-color: var(--theme-card-border) !important;
+  background-clip: padding-box !important;
+}
+
+/* ============================================================================
+ * Page 2: Curve (curve)
+ * ============================================================================ */
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-card="curve-header"] {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-curve-profile-toolbar] {
+  border-color: color-mix(in srgb, #8fc2df 78%, rgba(75, 48, 42, 0.1));
+  background: linear-gradient(180deg, rgba(255, 253, 245, 0.96), rgba(239, 250, 254, 0.92));
+  background-clip: padding-box;
+  box-shadow:
+    0 10px 22px -18px rgba(75, 48, 42, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-curve-profile-list] > button {
+  border-color: color-mix(in srgb, #8fc2df 65%, transparent);
+  background: rgba(255, 255, 255, 0.8);
+  color: #6d635c;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-curve-profile-list] > button:hover {
+  border-color: #73a5c8;
+  background: #eaf7fc;
+  color: #4b302a;
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-curve-profile-list] > button[aria-current="true"] {
+  border-color: #699cc0;
+  background: linear-gradient(180deg, #eff9fd 0%, #dcf0f9 100%);
+  color: #365f7d;
+  box-shadow:
+    0 4px 10px -6px rgba(115, 165, 200, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Curve editor corner guard: no clip-path inset() */
+html[data-theme="xiaoba"] .glacier-shell [data-theme-card="curve-editor"] {
+  border-radius: var(--theme-card-radius, 1.35rem) !important;
+  background: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-card="curve-editor"]::before,
+html[data-theme="xiaoba"] .glacier-shell [data-theme-card="curve-editor"]::after {
+  content: none !important;
+  display: none !important;
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-card="curve-editor"] > .relative.rounded-3xl {
+  border-radius: var(--theme-curve-editor-radius, var(--theme-card-radius, 1.35rem)) !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  clip-path: none !important;
+  background-clip: padding-box !important;
+  background-color: transparent !important;
+  background-image: var(--theme-card-background) !important;
+  border-color: var(--theme-card-border) !important;
+  box-shadow: var(--theme-card-shadow) !important;
+  -webkit-backdrop-filter: var(--theme-card-backdrop-filter) !important;
+  backdrop-filter: var(--theme-card-backdrop-filter) !important;
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-card="curve-manual-gears"] > .grid > button.rounded-2xl {
+  border-radius: var(--theme-card-inner-radius);
+  background-clip: padding-box;
+  transition: transform 150ms ease, border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-card="curve-manual-gears"] > .grid > button.rounded-2xl:not(:disabled):hover {
+  border-color: #73a5c8;
+  box-shadow: 0 8px 16px -12px rgba(115, 165, 200, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="curve-prediction-row"] {
+  border-color: color-mix(in srgb, #8fc2df 76%, rgba(75, 48, 42, 0.1));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(238, 249, 253, 0.84) 100%);
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="learning-bias-tabs"] {
+  border-color: color-mix(in srgb, #8fc2df 78%, transparent);
+  background: #e3f4fa;
+  box-shadow: inset 0 1px 2px rgba(115, 165, 200, 0.18);
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="learning-bias-tabs"] button[role="radio"][aria-checked="true"] {
+  border: 1px solid color-mix(in srgb, #73a5c8 62%, white);
+  background: linear-gradient(180deg, #ffffff 0%, #fffdf4 100%);
+  color: #3d6f94;
+  box-shadow:
+    0 3px 8px -4px rgba(115, 165, 200, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-card="curve-history-summary"],
+html[data-theme="xiaoba"] .glacier-shell [data-theme-card="curve-history-chart"] {
+  border-color: color-mix(in srgb, #8fc2df 76%, rgba(75, 48, 42, 0.08));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(239, 250, 253, 0.82) 100%);
+}
+
+/* ============================================================================
+ * Page 3: Settings (control) & Shared Settings Primitives
+ * ============================================================================ */
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="setting-section-header"] {
+  background: linear-gradient(90deg, rgba(255, 253, 245, 0.95) 0%, rgba(236, 249, 253, 0.86) 100%);
+  border-bottom-color: color-mix(in srgb, #8fc2df 56%, transparent);
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="setting-section-icon"] {
+  border: 1px solid color-mix(in srgb, #8fc2df 78%, white);
+  background:
+    radial-gradient(circle at 28% 24%, rgba(255, 236, 166, 0.34), transparent 72%),
+    linear-gradient(180deg, #ffffff 0%, #e7f6fb 100%);
+  color: #558bb3;
+  box-shadow:
+    0 3px 8px -5px rgba(115, 165, 200, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="setting-row-icon"] {
+  border: 1px solid color-mix(in srgb, #8fc2df 72%, white);
+  background: linear-gradient(180deg, #ffffff 0%, #eef9fd 100%);
+  color: #5d86a6;
+  box-shadow:
+    0 2px 6px -3px rgba(75, 48, 42, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="setting-section"] > .divide-y > :not([hidden]) ~ :not([hidden]) {
+  border-top-color: color-mix(in srgb, #8fc2df 40%, transparent);
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="setting-row"]:hover,
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="compatibility-submenu-row"]:hover {
+  background-color: rgba(229, 246, 251, 0.48);
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="compatibility-submenu"] {
+  background: rgba(235, 248, 253, 0.56);
+  border-top-color: color-mix(in srgb, #8fc2df 52%, transparent);
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="compatibility-submenu-row"],
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="compatibility-nested-row"],
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="compatibility-nested-panel"] {
+  border-color: color-mix(in srgb, #8fc2df 66%, transparent);
+  background: rgba(255, 253, 246, 0.88);
+  background-clip: padding-box;
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="compatibility-divider"] {
+  border-color: color-mix(in srgb, #8fc2df 44%, transparent);
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-card="settings-overview-temperature"],
+html[data-theme="xiaoba"] .glacier-shell [data-theme-card="settings-overview-device"] {
+  border-color: color-mix(in srgb, #8fc2df 76%, rgba(75, 48, 42, 0.08));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(239, 250, 253, 0.82) 100%);
+}
+
+html[data-theme="xiaoba"] .glacier-shell :is(
+  [data-theme-card="settings-overview-temperature"],
+  [data-theme-card="settings-overview-device"]
+).divide-y > :not([hidden]) ~ :not([hidden]) {
+  border-top-color: color-mix(in srgb, #8fc2df 42%, transparent);
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="settings-overview-model"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-color: color-mix(in srgb, #8fc2df 72%, transparent);
+  background: rgba(255, 253, 245, 0.94);
+  color: #5c4f49;
+  box-shadow: 0 2px 6px -4px rgba(75, 48, 42, 0.16);
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-card="settings-offline-tip"] {
+  border-color: rgba(224, 164, 59, 0.45);
+  background: linear-gradient(90deg, rgba(255, 245, 214, 0.92), rgba(255, 251, 234, 0.9));
+  background-clip: padding-box;
+  color: #8a5612;
+}
+
+/* Segmented settings tabs + sliding active pill */
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="settings-tabs"] {
+  border-color: color-mix(in srgb, #8fc2df 80%, rgba(75, 48, 42, 0.08));
+  background: linear-gradient(180deg, rgba(226, 245, 251, 0.92) 0%, rgba(238, 249, 253, 0.9) 100%);
+  background-clip: padding-box;
+  box-shadow:
+    inset 0 1px 3px rgba(115, 165, 200, 0.2),
+    0 6px 18px -16px rgba(75, 48, 42, 0.2);
+}
+
+html[data-theme="xiaoba"] .settings-tab-active-pill {
+  display: block !important;
+  border: 1px solid color-mix(in srgb, #73a5c8 56%, white);
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 236, 166, 0.28), transparent 44%),
+    linear-gradient(180deg, #ffffff 0%, #fffdf4 100%);
+  box-shadow:
+    0 4px 10px -6px rgba(75, 48, 42, 0.22),
+    0 2px 6px -4px rgba(115, 165, 200, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="settings-tab"][aria-selected="true"] {
+  background: transparent !important;
+  border-color: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  color: #3d6f94 !important;
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="settings-tab"]:not([aria-selected="true"]) {
+  color: #6b5851;
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="settings-tab"]:not([aria-selected="true"]):hover {
+  background: rgba(255, 253, 245, 0.56);
+  border-color: transparent;
+  box-shadow: none;
+  color: #4b302a;
+  transform: none;
+}
+
+/* ============================================================================
+ * Page 4: Advanced Devices (devices)
+ * ============================================================================ */
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-card="advanced-compatibility-banner"] {
+  background: var(--theme-card-background);
+  border-color: var(--theme-card-border);
+  background-clip: padding-box;
+  box-shadow: var(--theme-card-shadow);
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-card="advanced-compatibility-banner"] > .grid > button {
+  border-radius: var(--theme-card-inner-radius);
+  background-clip: padding-box;
+  transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-card="advanced-compatibility-banner"] > .grid > button:not(:disabled):not([class*="border-primary"]) {
+  border-color: color-mix(in srgb, #8fc2df 72%, transparent);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(238, 249, 253, 0.78) 100%);
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-card="advanced-compatibility-banner"] > .grid > button:not(:disabled):not([class*="border-primary"]):hover {
+  border-color: #73a5c8;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(229, 246, 251, 0.92) 100%);
+  box-shadow: 0 8px 16px -14px rgba(115, 165, 200, 0.36);
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-card="advanced-compatibility-banner"] > .grid > button[class*="border-primary"] {
+  border-color: #699cc0;
+  background:
+    radial-gradient(circle at 14% 0%, rgba(255, 236, 166, 0.24), transparent 46%),
+    linear-gradient(180deg, rgba(242, 250, 255, 0.96) 0%, rgba(223, 243, 250, 0.92) 100%);
+  box-shadow:
+    0 8px 18px -14px rgba(115, 165, 200, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-card="advanced-gate"] {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 236, 166, 0.24), transparent 48%),
+    var(--theme-card-background);
+  border-color: var(--theme-card-border);
+  background-clip: padding-box;
+  box-shadow: var(--theme-card-shadow);
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-card="advanced-gate"] > [data-theme-ui="setting-row-icon"] {
+  border-color: rgba(224, 164, 59, 0.48);
+  background: linear-gradient(180deg, #fff9e6 0%, #ffefc2 100%);
+  color: #b87414;
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-card="advanced-gate"] [data-theme-ui="setting-subcard"] {
+  border-color: color-mix(in srgb, #8fc2df 68%, transparent);
+  border-left: 3px solid #e0a43b;
+  background: linear-gradient(180deg, rgba(255, 253, 244, 0.95) 0%, rgba(255, 247, 224, 0.86) 100%);
+}
+
+/* ============================================================================
+ * Page 5: About (about)
+ * ============================================================================ */
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-card="about-shell"] {
+  background: var(--theme-card-background);
+  border-color: var(--theme-card-border);
+  background-clip: padding-box;
+  box-shadow: var(--theme-card-shadow);
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="about-subcard"] {
+  border-color: color-mix(in srgb, #8fc2df 76%, rgba(75, 48, 42, 0.08));
+  background:
+    radial-gradient(circle at 12% 0%, rgba(255, 236, 166, 0.14), transparent 44%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(240, 250, 254, 0.84) 100%);
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="about-subcard"] .rounded-2xl.border {
+  border-color: color-mix(in srgb, #8fc2df 64%, transparent);
+  background: rgba(255, 253, 247, 0.9);
+  background-clip: padding-box;
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="about-subcard"] .divide-y > :not([hidden]) ~ :not([hidden]) {
+  border-top-color: color-mix(in srgb, #8fc2df 38%, transparent);
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="about-channel-tabs"] {
+  border-color: color-mix(in srgb, #8fc2df 78%, transparent);
+  background: #e3f4fa;
+  box-shadow: inset 0 1px 2px rgba(115, 165, 200, 0.2);
+}
+
+html[data-theme="xiaoba"] .about-channel-active-pill {
+  border: 1px solid rgba(95, 147, 183, 0.56);
+  background: linear-gradient(180deg, #7db0d4 0%, #6699be 100%);
+  box-shadow:
+    0 4px 10px -5px rgba(115, 165, 200, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-page="about"] [data-update-actions],
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="about-subcard"] [data-update-actions] {
+  border-color: color-mix(in srgb, #8fc2df 76%, transparent);
+  background: rgba(255, 253, 245, 0.94);
+  background-clip: padding-box;
+}
+
+/* ============================================================================
+ * Popovers, Select Menus, Dialogs, Switches, Buttons, Inputs & Sliders
+ * ============================================================================ */
+
+html[data-theme="xiaoba"] [data-slot="select-content"],
+html[data-theme="xiaoba"] [data-slot="dialog-content"],
+html[data-theme="xiaoba"] [data-slot="tooltip-content"],
+html[data-theme="xiaoba"] [data-theme-ui="sponsor-popover"] {
+  background: linear-gradient(170deg, rgba(255, 253, 245, 0.985) 0%, rgba(244, 252, 255, 0.975) 60%, rgba(232, 248, 253, 0.97) 100%) !important;
+  border-color: #8fc2df !important;
+  background-clip: padding-box !important;
+  color: #4b302a;
+}
+
+html[data-theme="xiaoba"] [data-slot="select-content"] {
+  border-radius: 1rem;
+  box-shadow:
+    0 18px 36px -14px rgba(75, 48, 42, 0.22),
+    0 4px 12px -4px rgba(115, 165, 200, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+}
+
+html[data-theme="xiaoba"] [data-slot="select-content"] [role="option"] {
+  border-radius: 0.65rem;
+}
+
+html[data-theme="xiaoba"] [data-slot="select-content"] [role="option"]:hover,
+html[data-theme="xiaoba"] [data-slot="select-content"] [role="option"][data-highlighted] {
+  background: rgba(226, 245, 252, 0.92);
+  color: #3a688b;
+}
+
+html[data-theme="xiaoba"] [data-slot="select-content"] [role="option"][data-state="checked"] {
+  background: rgba(229, 246, 251, 0.72);
+  color: #365f7d;
+  font-weight: 600;
+}
+
+html[data-theme="xiaoba"] [data-slot="dialog-content"] {
+  border-radius: var(--theme-card-radius, 1.35rem) !important;
+  box-shadow: var(--theme-dialog-content-shadow) !important;
+}
+
+html[data-theme="xiaoba"] [data-theme-ui="sponsor-popover"] {
+  box-shadow: var(--theme-dialog-content-shadow) !important;
+}
+
+html[data-theme="xiaoba"] [data-theme-ui="sponsor-popover"] .rounded-2xl.border {
+  border-color: color-mix(in srgb, #8fc2df 72%, transparent);
+  background: rgba(255, 255, 255, 0.88);
+  background-clip: padding-box;
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="select-trigger"] {
+  border-color: color-mix(in srgb, #8fc2df 84%, transparent);
+  background: linear-gradient(180deg, #fffef8 0%, #eef9fd 100%);
+  background-clip: padding-box;
+  box-shadow:
+    0 2px 6px -4px rgba(75, 48, 42, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="switch"] {
+  box-shadow: var(--theme-switch-surface-shadow);
+}
+
+html[data-theme="xiaoba"] .glacier-shell [data-theme-ui="switch"][data-state="checked"] {
+  background: var(--theme-switch-checked-background) !important;
+  border-color: var(--theme-switch-checked-border) !important;
+  box-shadow: var(--theme-switch-checked-shadow) !important;
+}
+
+html[data-theme="xiaoba"] .glacier-hero-actions button[role="switch"] {
+  overflow: hidden;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="xiaoba"] .glacier-hero-actions button[role="switch"] > span {
+  box-shadow:
+    0 1px 4px -2px rgba(75, 48, 42, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.68) !important;
+}
+
+html[data-theme="xiaoba"] .glacier-shell button:not([data-theme-ui="sidebar-item"]):not([data-theme-ui="settings-tab"]):not([data-app-ui="titlebar-window-button"]):not([role="switch"]):not([data-theme-card="fan-curve-preview"]),
+html[data-theme="xiaoba"] .glacier-shell input,
+html[data-theme="xiaoba"] .glacier-shell [role="tab"] {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.56);
+}
+
+html[data-theme="xiaoba"] .glacier-shell input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme="xiaoba"] .glacier-shell textarea {
+  border-color: color-mix(in srgb, #8fc2df 84%, transparent);
+  background: rgba(255, 254, 248, 0.94);
+}
+
+html[data-theme="xiaoba"] .glacier-shell button.bg-primary:not([role="switch"]) {
+  border: 1px solid #5f93b7;
+  background: linear-gradient(180deg, #7db0d4 0%, #689bc0 100%);
+  box-shadow:
+    0 6px 14px -8px rgba(115, 165, 200, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+html[data-theme="xiaoba"] .glacier-shell button.bg-primary:not([role="switch"]):not(:disabled):hover {
+  background: linear-gradient(180deg, #74a8cd 0%, #5f93b7 100%);
+  opacity: 1;
+}
+
+html[data-theme="xiaoba"] .glacier-shell button.bg-muted:not([role="switch"]),
+html[data-theme="xiaoba"] .glacier-shell button.border-input.bg-background:not([role="switch"]) {
+  border: 1px solid color-mix(in srgb, #8fc2df 76%, transparent);
+  background: linear-gradient(180deg, #fffef8 0%, #eaf7fc 100%);
+  color: #4b302a;
+}
+
+html[data-theme="xiaoba"] .glacier-shell button.bg-muted:not([role="switch"]):not(:disabled):hover,
+html[data-theme="xiaoba"] .glacier-shell button.border-input.bg-background:not([role="switch"]):not(:disabled):hover {
+  border-color: #73a5c8;
+  background: linear-gradient(180deg, #ffffff 0%, #dff2fa 100%);
+}
+
+html[data-theme="xiaoba"] .cn-toast {
+  background-clip: padding-box !important;
+  border-color: #8fc2df !important;
+}
+
+/* ============================================================================
+ * Scrollbars, Animations & Responsive Rules
+ * ============================================================================ */
+
+html[data-theme="xiaoba"] .glacier-content-panel > .app-overlay-scrollbar {
+  right: 0.3rem;
+}
+
+html[data-theme="xiaoba"] .app-overlay-scrollbar-thumb {
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 4px 10px -6px rgba(75, 48, 42, 0.24);
+}
+
+@keyframes xiaoba-scan {
+  0%,
+  58% {
+    transform: translateX(-65%);
+    opacity: 0;
+  }
+  68% {
+    opacity: 0.62;
+  }
+  100% {
+    transform: translateX(65%);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="xiaoba"] .glacier-chart-canvas::before {
+    animation: none;
+    opacity: 0;
+  }
+
+  html[data-theme="xiaoba"] .glacier-metric-card:hover,
+  html[data-theme="xiaoba"] .glacier-chart-card:hover {
+    transform: none;
+  }
+}
+
+html[data-theme="xiaoba"] .theme-thrm-only {
+  display: block !important;
+}
+
+@media (max-width: 767px) {
+  html[data-theme="xiaoba"] .theme-thrm-only {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  html[data-theme="xiaoba"] .glacier-hero-content {
+    padding-right: 0;
+  }
+
+  html[data-theme="xiaoba"] .glacier-hero-art,
+  html[data-theme="xiaoba"] .glacier-hero-art-label {
+    display: none !important;
+  }
+}
