@@ -347,3 +347,70 @@ func TestCurveLoweringDelayHysteresis(t *testing.T) {
 		t.Fatalf("expected speed reduction after loweringDelay, got %d", afterDelay)
 	}
 }
+
+func TestJointAcousticNoiseMatchingAndSafetyGuard(t *testing.T) {
+	dir := t.TempDir()
+	hw := newDefaultMockHardware()
+	var out bytes.Buffer
+	srv := NewOmenServer(hw, dir, &out)
+
+	// Send cooler telemetry at 2800 RPM (default LUT cooler 2800 -> 12.5 dB)
+	payload, _ := json.Marshal(map[string]any{"connected": true, "rpm": 2800, "speedUnit": "rpm"})
+	srv.handleHostEvent(sidecarEnvelope{Type: "event", Event: "fan-data", Payload: payload})
+
+	// Set calm curve at 52C and enable curve mode + joint learning with 50% equal weight
+	curve := FanCurve{
+		Points:                    []CurvePoint{{Temperature: 40, RPM: 1400}, {Temperature: 90, RPM: 5000}},
+		ResponseTime:              0,
+		LoweringDelay:             0,
+		HighTemperatureProtection: true,
+	}
+	if _, err := srv.dispatchMethod("set-fan-curve", json.RawMessage(`{"target":"cpu","curve":`+mustJSON(curve)+`}`)); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := srv.dispatchMethod("set-fan-curve", json.RawMessage(`{"target":"gpu","curve":`+mustJSON(curve)+`}`)); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := srv.dispatchMethod("set-control-mode", json.RawMessage(`{"mode":"curve"}`)); err != nil {
+		t.Fatal(err)
+	}
+
+	st50, err := srv.dispatchMethod("set-joint-learning", json.RawMessage(`{"enabled":true,"laptopWeight":50,"maxDeltaRpm":1800,"followCooler":true}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !st50.JointStatus.Active || st50.JointStatus.NoiseMatchedRPM <= 1800 {
+		t.Fatalf("expected active noise matching above idle curve, got %+v", st50.JointStatus)
+	}
+
+	// Lower laptop weight (25%) should pick lower target RPM than higher laptop weight (75%)
+	st25, _ := srv.dispatchMethod("set-joint-learning", json.RawMessage(`{"enabled":true,"laptopWeight":25,"maxDeltaRpm":1800,"followCooler":true}`))
+	st75, _ := srv.dispatchMethod("set-joint-learning", json.RawMessage(`{"enabled":true,"laptopWeight":75,"maxDeltaRpm":1800,"followCooler":true}`))
+	if st25.JointStatus.NoiseMatchedRPM >= st75.JointStatus.NoiseMatchedRPM {
+		t.Fatalf("expected weight 25 matched RPM (%d) < weight 75 matched RPM (%d)", st25.JointStatus.NoiseMatchedRPM, st75.JointStatus.NoiseMatchedRPM)
+	}
+
+	// Safety guard: at >= 88C, negative joint reduction must clamp to 0
+	srv.mu.Lock()
+	srv.status.CPUTemp = 89
+	_, _, guarded := srv.computeJointTargetsLocked(5000, 5000)
+	srv.mu.Unlock()
+	if guarded.AppliedDeltaCPU < 0 {
+		t.Fatalf("expected thermal safety guard to block negative delta at 89C, got %d", guarded.AppliedDeltaCPU)
+	}
+
+	// Probe scan step & restore must preserve prior mode
+	stProbe, err := srv.dispatchMethod("probe-scan-step", json.RawMessage(`{"rpm":3600,"restore":false}`))
+	if err != nil || stProbe.CPURPM != 3600 {
+		t.Fatalf("probe step failed: err=%v cpu=%d", err, stProbe.CPURPM)
+	}
+	stRestored, err := srv.dispatchMethod("probe-scan-step", json.RawMessage(`{"restore":true}`))
+	if err != nil || stRestored.ControlMode != "curve" {
+		t.Fatalf("probe restore failed: err=%v mode=%s", err, stRestored.ControlMode)
+	}
+}
+
+func mustJSON(v any) string {
+	b, _ := json.Marshal(v)
+	return string(b)
+}

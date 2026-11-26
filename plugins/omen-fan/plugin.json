@@ -13,7 +13,7 @@
   "style": "ui/index.css",
   "uiSlot": "sidebar-page",
   "icon": "ui/assets/omen.png",
-  "capabilities": ["status", "fan-control", "system-telemetry", "power-control"],
+  "capabilities": ["status", "fan-control", "fan-telemetry", "system-telemetry", "power-control"],
   "settings": [
     {
       "key": "oghCompatMode",

@@ -8,6 +8,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 	"sync"
 	"time"
@@ -190,6 +191,50 @@ type ManualTargets struct {
 	Linked bool `json:"linked"`
 }
 
+type CoolerSnapshot struct {
+	Connected bool   `json:"connected"`
+	RPM       int    `json:"rpm"`
+	SpeedUnit string `json:"speedUnit,omitempty"`
+	UpdatedAt int64  `json:"updatedAt,omitempty"`
+}
+
+type AcousticPoint struct {
+	RPM     int     `json:"rpm"`
+	NoiseDb float64 `json:"noiseDb"`
+}
+
+type AcousticLUT struct {
+	AmbientDb    float64         `json:"ambientDb"`
+	LaptopPoints []AcousticPoint `json:"laptopPoints"`
+	CoolerPoints []AcousticPoint `json:"coolerPoints"`
+	UpdatedAt    int64           `json:"updatedAt"`
+	Source       string          `json:"source"`
+}
+
+type JointLearningConfig struct {
+	Enabled             bool    `json:"enabled"`
+	LaptopWeight        int     `json:"laptopWeight"`
+	MaxDeltaRPM         int     `json:"maxDeltaRpm"`
+	NoiseOffsetDb       float64 `json:"noiseOffsetDb"`
+	FollowCooler        bool    `json:"followCooler"`
+	Mode                string  `json:"mode"`
+	ExternalHookBiasRPM int     `json:"externalHookBiasRpm"`
+	ProtocolVersion     int     `json:"protocolVersion"`
+}
+
+type JointLearningStatus struct {
+	Active             bool    `json:"active"`
+	CoolerNoiseDb      float64 `json:"coolerNoiseDb"`
+	LaptopNoiseDb      float64 `json:"laptopNoiseDb"`
+	NoiseDiffDb        float64 `json:"noiseDiffDb"`
+	NoiseMatchedRPM    int     `json:"noiseMatchedRpm"`
+	AppliedDeltaCPU    int     `json:"appliedDeltaCpu"`
+	AppliedDeltaGPU    int     `json:"appliedDeltaGpu"`
+	EffectiveTargetCPU int     `json:"effectiveTargetCpu"`
+	EffectiveTargetGPU int     `json:"effectiveTargetGpu"`
+	Reason             string  `json:"reason"`
+}
+
 type OmenStatus struct {
 	PluginVersion    string               `json:"pluginVersion"`
 	HardwareMode     string               `json:"hardwareMode"` // "live" | "preview"
@@ -217,17 +262,23 @@ type OmenStatus struct {
 	RPMEstimated     bool                 `json:"rpmEstimated"`
 	Manual           ManualTargets        `json:"manual"`
 	Curves           DualFanCurves        `json:"curves"`
+	Cooler           CoolerSnapshot       `json:"cooler"`
+	AcousticLUT      AcousticLUT          `json:"acousticLut"`
+	JointConfig      JointLearningConfig  `json:"jointConfig"`
+	JointStatus      JointLearningStatus  `json:"jointStatus"`
 	Safety           SafetyOptions        `json:"safety"`
 	CommandLogs      []CommandTraceEntry  `json:"commandLogs"`
 	LastUpdated      int64                `json:"lastUpdated"`
 }
 
 type persistedState struct {
-	OGHCompatMode string        `json:"oghCompatMode,omitempty"`
-	ThermalMode   string        `json:"thermalMode"`
-	ControlMode   string        `json:"controlMode"`
-	Manual        ManualTargets `json:"manual"`
-	Curves        DualFanCurves `json:"curves"`
+	OGHCompatMode string               `json:"oghCompatMode,omitempty"`
+	ThermalMode   string               `json:"thermalMode"`
+	ControlMode   string               `json:"controlMode"`
+	Manual        ManualTargets        `json:"manual"`
+	Curves        DualFanCurves        `json:"curves"`
+	AcousticLUT   *AcousticLUT         `json:"acousticLut,omitempty"`
+	JointConfig   *JointLearningConfig `json:"jointConfig,omitempty"`
 	CpuPower      *struct {
 		PL1Watts int `json:"pl1Watts"`
 		PL2Watts int `json:"pl2Watts"`
@@ -355,6 +406,9 @@ type OmenServer struct {
 	lastOGHScanAt     time.Time
 	overrideStreak    int
 	maxDropStreak     int
+	probePrevSaved    bool
+	probePrevControl  string
+	probePrevThermal  string
 }
 
 func NewOmenServer(hw HardwareInterface, dataDir string, output io.Writer) *OmenServer {
@@ -382,6 +436,7 @@ func NewOmenServer(hw HardwareInterface, dataDir string, output io.Writer) *Omen
 	}
 
 	s.probeExtendedFeaturesLocked()
+	_, _, s.status.JointStatus = s.computeJointTargetsLocked(s.status.CPURPM, s.status.GPURPM)
 	return s
 }
 
@@ -458,6 +513,16 @@ func initialStatusFromProbe(probe WMIProbeResult) OmenStatus {
 			CPU: DefaultCurvePreset("balanced", minRPM, maxRPM),
 			GPU: DefaultCurvePreset("balanced", minRPM, maxRPM),
 		},
+		AcousticLUT: DefaultAcousticLUT(minRPM, maxRPM),
+		JointConfig: JointLearningConfig{
+			Enabled:         false,
+			LaptopWeight:    50,
+			MaxDeltaRPM:     1200,
+			NoiseOffsetDb:   0,
+			FollowCooler:    true,
+			Mode:            "noise-match",
+			ProtocolVersion: 1,
+		},
 		Safety: SafetyOptions{
 			RestoreBiosOnExit: true,
 			DryRunWrites:      false,
@@ -476,7 +541,7 @@ func (s *OmenServer) Run(input io.Reader) error {
 		PluginID:        pluginID,
 		Version:         pluginVersion,
 		Supported:       &supported,
-		Capabilities:    []string{"status", "fan-control", "system-telemetry", "power-control"},
+		Capabilities:    []string{"status", "fan-control", "fan-telemetry", "system-telemetry", "power-control"},
 	}); err != nil {
 		return err
 	}
@@ -560,6 +625,52 @@ func (s *OmenServer) handleHostEvent(msg sidecarEnvelope) {
 		s.status.BridgeOK = t.BridgeOK
 		s.status.LastUpdated = time.Now().UnixMilli()
 		s.mu.Unlock()
+
+	case "fan-data":
+		var f struct {
+			Connected bool   `json:"connected"`
+			RPM       int    `json:"rpm"`
+			SpeedUnit string `json:"speedUnit"`
+		}
+		if err := json.Unmarshal(msg.Payload, &f); err != nil {
+			return
+		}
+		s.mu.Lock()
+		prevConn := s.status.Cooler.Connected
+		prevRPM := s.status.Cooler.RPM
+		s.status.Cooler = CoolerSnapshot{
+			Connected: f.Connected,
+			RPM:       f.RPM,
+			SpeedUnit: strings.TrimSpace(f.SpeedUnit),
+			UpdatedAt: time.Now().UnixMilli(),
+		}
+		_, _, s.status.JointStatus = s.computeJointTargetsLocked(s.status.CPURPM, s.status.GPURPM)
+		if s.status.ControlMode == "curve" && s.status.JointConfig.Enabled && s.status.JointConfig.FollowCooler && s.status.OGHCompat.Mode != "observe" {
+			if absInt(prevRPM-f.RPM) >= 50 || prevConn != f.Connected {
+				s.applyActiveControlLocked(false)
+			}
+		}
+		s.status.LastUpdated = time.Now().UnixMilli()
+		s.mu.Unlock()
+		if prevConn != f.Connected || absInt(prevRPM-f.RPM) >= 50 {
+			s.emitStatusEvent()
+		}
+
+	case "device-disconnected":
+		s.mu.Lock()
+		wasConn := s.status.Cooler.Connected
+		s.status.Cooler.Connected = false
+		s.status.Cooler.RPM = 0
+		s.status.Cooler.UpdatedAt = time.Now().UnixMilli()
+		_, _, s.status.JointStatus = s.computeJointTargetsLocked(s.status.CPURPM, s.status.GPURPM)
+		if wasConn && s.status.ControlMode == "curve" && s.status.JointConfig.Enabled && s.status.OGHCompat.Mode != "observe" {
+			s.applyActiveControlLocked(true)
+		}
+		s.status.LastUpdated = time.Now().UnixMilli()
+		s.mu.Unlock()
+		if wasConn {
+			s.emitStatusEvent()
+		}
 
 	case "settings-changed":
 		var settings struct {
@@ -1295,6 +1406,211 @@ func (s *OmenServer) dispatchMethod(method string, payload json.RawMessage) (Ome
 		s.mu.Unlock()
 		return snap, nil
 
+	case "set-joint-learning":
+		var req JointLearningConfig
+		if err := json.Unmarshal(payload, &req); err != nil {
+			return OmenStatus{}, err
+		}
+		s.mu.Lock()
+		req.LaptopWeight = clampInt(req.LaptopWeight, 0, 100)
+		if req.MaxDeltaRPM <= 0 {
+			req.MaxDeltaRPM = 1200
+		}
+		req.MaxDeltaRPM = clampInt(req.MaxDeltaRPM, 200, 3000)
+		if req.NoiseOffsetDb < -12 {
+			req.NoiseOffsetDb = -12
+		} else if req.NoiseOffsetDb > 12 {
+			req.NoiseOffsetDb = 12
+		}
+		mode := strings.ToLower(strings.TrimSpace(req.Mode))
+		if mode != "fixed-offset" {
+			mode = "noise-match"
+		}
+		req.Mode = mode
+		req.ProtocolVersion = 1
+		s.status.JointConfig = req
+		if s.status.ControlMode == "curve" && s.status.OGHCompat.Mode != "observe" {
+			s.applyActiveControlLocked(true)
+		} else {
+			_, _, s.status.JointStatus = s.computeJointTargetsLocked(s.status.CPURPM, s.status.GPURPM)
+		}
+		s.savePersistedStateLocked()
+		s.status.LastUpdated = time.Now().UnixMilli()
+		snap := s.snapshotLocked()
+		s.mu.Unlock()
+		return snap, nil
+
+	case "probe-scan-step":
+		var req struct {
+			RPM     int  `json:"rpm"`
+			Restore bool `json:"restore"`
+		}
+		if err := json.Unmarshal(payload, &req); err != nil {
+			return OmenStatus{}, err
+		}
+		s.mu.Lock()
+		if req.Restore {
+			if s.probePrevSaved {
+				prevCtrl := s.probePrevControl
+				prevTherm := s.probePrevThermal
+				s.probePrevSaved = false
+				if prevCtrl == "bios-auto" {
+					s.restoreAutoLocked()
+					if prevTherm != "" && prevTherm != "balanced" {
+						if b, ok := thermalModeByte(prevTherm, s.status.WMIProbe.ThermalPolicyVersion); ok {
+							_ = s.writeCommandLocked("restore-probe-thermal", cmdSetFanMode, []byte{0xFF, b, 0x00, 0x00})
+							s.status.ThermalMode = prevTherm
+						}
+					}
+				} else if prevCtrl == "curve" || prevCtrl == "manual" {
+					s.status.ControlMode = prevCtrl
+					s.status.ThermalMode = "master"
+					s.applyActiveControlLocked(true)
+				}
+			}
+			snap := s.snapshotLocked()
+			s.mu.Unlock()
+			return snap, nil
+		}
+		if err := s.requireWritableLocked(); err != nil {
+			s.mu.Unlock()
+			return OmenStatus{}, err
+		}
+		if !s.probePrevSaved {
+			s.probePrevSaved = true
+			s.probePrevControl = s.status.ControlMode
+			s.probePrevThermal = s.status.ThermalMode
+		}
+		s.releaseMaxFanIfActiveLocked()
+		targetRPM := clampInt(req.RPM, s.status.MinFanRPM, s.status.MaxFanRPM)
+		lvl := clampInt(int(math.Round(float64(targetRPM)/100.0)), maxInt(safeDefaultMinLevel, s.status.MinFanRPM/100), maxInt(safeDefaultMaxLevel, s.status.MaxFanRPM/100))
+		_ = s.writeCommandLocked("probe-scan-step", cmdSetFanLevel, []byte{byte(lvl), byte(lvl), 0x00, 0x00})
+		s.lastSentCPU = lvl
+		s.lastSentGPU = lvl
+		s.lastFanWriteAt = time.Now()
+		s.status.ControlActive = true
+		s.status.CPULevel = lvl
+		s.status.GPULevel = lvl
+		s.status.CPURPM = lvl * 100
+		s.status.GPURPM = lvl * 100
+		_, _, s.status.JointStatus = s.computeJointTargetsLocked(s.status.CPURPM, s.status.GPURPM)
+		s.status.LastUpdated = time.Now().UnixMilli()
+		snap := s.snapshotLocked()
+		s.mu.Unlock()
+		return snap, nil
+
+	case "save-acoustic-lut":
+		var req AcousticLUT
+		if err := json.Unmarshal(payload, &req); err != nil {
+			return OmenStatus{}, err
+		}
+		s.mu.Lock()
+		def := DefaultAcousticLUT(s.status.MinFanRPM, s.status.MaxFanRPM)
+		lp := NormalizeAcousticPoints(req.LaptopPoints)
+		if len(lp) < 2 {
+			lp = def.LaptopPoints
+		}
+		cp := NormalizeAcousticPoints(req.CoolerPoints)
+		if len(cp) < 2 {
+			cp = def.CoolerPoints
+		}
+		src := strings.TrimSpace(req.Source)
+		if src == "" {
+			src = "scanned"
+		}
+		s.status.AcousticLUT = AcousticLUT{
+			AmbientDb:    req.AmbientDb,
+			LaptopPoints: lp,
+			CoolerPoints: cp,
+			UpdatedAt:    time.Now().UnixMilli(),
+			Source:       src,
+		}
+		if s.status.ControlMode == "curve" && s.status.JointConfig.Enabled && s.status.OGHCompat.Mode != "observe" {
+			s.applyActiveControlLocked(true)
+		} else {
+			_, _, s.status.JointStatus = s.computeJointTargetsLocked(s.status.CPURPM, s.status.GPURPM)
+		}
+		s.savePersistedStateLocked()
+		s.status.LastUpdated = time.Now().UnixMilli()
+		snap := s.snapshotLocked()
+		s.mu.Unlock()
+		return snap, nil
+
+	case "record-cooler-noise-point":
+		var req struct {
+			RPM     int     `json:"rpm"`
+			NoiseDb float64 `json:"noiseDb"`
+		}
+		if err := json.Unmarshal(payload, &req); err != nil {
+			return OmenStatus{}, err
+		}
+		s.mu.Lock()
+		rpmVal := clampInt(req.RPM, 400, 8000)
+		s.status.AcousticLUT.CoolerPoints = UpsertAcousticPoint(s.status.AcousticLUT.CoolerPoints, rpmVal, req.NoiseDb)
+		if s.status.AcousticLUT.Source == "default" {
+			s.status.AcousticLUT.Source = "calibrated"
+		}
+		s.status.AcousticLUT.UpdatedAt = time.Now().UnixMilli()
+		if s.status.ControlMode == "curve" && s.status.JointConfig.Enabled && s.status.OGHCompat.Mode != "observe" {
+			s.applyActiveControlLocked(true)
+		} else {
+			_, _, s.status.JointStatus = s.computeJointTargetsLocked(s.status.CPURPM, s.status.GPURPM)
+		}
+		s.savePersistedStateLocked()
+		s.status.LastUpdated = time.Now().UnixMilli()
+		snap := s.snapshotLocked()
+		s.mu.Unlock()
+		return snap, nil
+
+	case "reset-acoustic-lut":
+		s.mu.Lock()
+		s.status.AcousticLUT = DefaultAcousticLUT(s.status.MinFanRPM, s.status.MaxFanRPM)
+		if s.status.ControlMode == "curve" && s.status.JointConfig.Enabled && s.status.OGHCompat.Mode != "observe" {
+			s.applyActiveControlLocked(true)
+		} else {
+			_, _, s.status.JointStatus = s.computeJointTargetsLocked(s.status.CPURPM, s.status.GPURPM)
+		}
+		s.savePersistedStateLocked()
+		s.status.LastUpdated = time.Now().UnixMilli()
+		snap := s.snapshotLocked()
+		s.mu.Unlock()
+		return snap, nil
+
+	case "apply-joint-offset":
+		var req struct {
+			ExternalHookBiasRPM *int     `json:"externalHookBiasRpm"`
+			LaptopWeight        *int     `json:"laptopWeight"`
+			NoiseOffsetDb       *float64 `json:"noiseOffsetDb"`
+		}
+		if err := json.Unmarshal(payload, &req); err != nil {
+			return OmenStatus{}, err
+		}
+		s.mu.Lock()
+		if req.ExternalHookBiasRPM != nil {
+			s.status.JointConfig.ExternalHookBiasRPM = clampInt(*req.ExternalHookBiasRPM, -2000, 2000)
+		}
+		if req.LaptopWeight != nil {
+			s.status.JointConfig.LaptopWeight = clampInt(*req.LaptopWeight, 0, 100)
+		}
+		if req.NoiseOffsetDb != nil {
+			v := *req.NoiseOffsetDb
+			if v < -12 {
+				v = -12
+			} else if v > 12 {
+				v = 12
+			}
+			s.status.JointConfig.NoiseOffsetDb = v
+		}
+		if s.status.ControlMode == "curve" && s.status.JointConfig.Enabled && s.status.OGHCompat.Mode != "observe" {
+			s.applyActiveControlLocked(false)
+		} else {
+			_, _, s.status.JointStatus = s.computeJointTargetsLocked(s.status.CPURPM, s.status.GPURPM)
+		}
+		s.savePersistedStateLocked()
+		snap := s.snapshotLocked()
+		s.mu.Unlock()
+		return snap, nil
+
 	default:
 		return OmenStatus{}, fmt.Errorf("不支持的控制方法: %s", method)
 	}
@@ -1529,8 +1845,12 @@ func (s *OmenServer) applyActiveControlLocked(force bool) {
 		targetCPU = s.status.Manual.CPURPM
 		targetGPU = s.status.Manual.GPURPM
 	case "curve":
-		targetCPU = StepCurveTarget(&s.cpuSmooth, s.status.Curves.CPU, s.status.CPUTemp, s.status.MinFanRPM, s.status.MaxFanRPM, now)
-		targetGPU = StepCurveTarget(&s.gpuSmooth, s.status.Curves.GPU, s.status.GPUTemp, s.status.MinFanRPM, s.status.MaxFanRPM, now)
+		baseCPU := StepCurveTarget(&s.cpuSmooth, s.status.Curves.CPU, s.status.CPUTemp, s.status.MinFanRPM, s.status.MaxFanRPM, now)
+		baseGPU := StepCurveTarget(&s.gpuSmooth, s.status.Curves.GPU, s.status.GPUTemp, s.status.MinFanRPM, s.status.MaxFanRPM, now)
+		adjCPU, adjGPU, jst := s.computeJointTargetsLocked(baseCPU, baseGPU)
+		s.status.JointStatus = jst
+		targetCPU = adjCPU
+		targetGPU = adjGPU
 	default:
 		return
 	}
@@ -1617,9 +1937,12 @@ func (s *OmenServer) writeCommandLocked(op string, commandType uint32, payload [
 }
 
 func (s *OmenServer) snapshotLocked() OmenStatus {
+	_, _, s.status.JointStatus = s.computeJointTargetsLocked(s.status.CPURPM, s.status.GPURPM)
 	copyStatus := s.status
 	copyStatus.Curves.CPU.Points = append([]CurvePoint(nil), s.status.Curves.CPU.Points...)
 	copyStatus.Curves.GPU.Points = append([]CurvePoint(nil), s.status.Curves.GPU.Points...)
+	copyStatus.AcousticLUT.LaptopPoints = append([]AcousticPoint(nil), s.status.AcousticLUT.LaptopPoints...)
+	copyStatus.AcousticLUT.CoolerPoints = append([]AcousticPoint(nil), s.status.AcousticLUT.CoolerPoints...)
 	copyStatus.WMIProbe.FanTypes = append([]FanTypeDescriptor{}, s.status.WMIProbe.FanTypes...)
 	copyStatus.OGHCompat.Services = append([]string{}, s.status.OGHCompat.Services...)
 	copyStatus.OGHCompat.Processes = append([]string{}, s.status.OGHCompat.Processes...)
@@ -1678,6 +2001,43 @@ func (s *OmenServer) loadPersistedState() {
 			s.status.HardwareControls.CpuPower.PL2Watts = clampInt(st.CpuPower.PL2Watts, cpuMinWatts, cpuMaxWatts)
 		}
 	}
+	if st.AcousticLUT != nil {
+		def := DefaultAcousticLUT(s.status.MinFanRPM, s.status.MaxFanRPM)
+		lp := NormalizeAcousticPoints(st.AcousticLUT.LaptopPoints)
+		if len(lp) >= 2 {
+			s.status.AcousticLUT.LaptopPoints = lp
+		} else {
+			s.status.AcousticLUT.LaptopPoints = def.LaptopPoints
+		}
+		cp := NormalizeAcousticPoints(st.AcousticLUT.CoolerPoints)
+		if len(cp) >= 2 {
+			s.status.AcousticLUT.CoolerPoints = cp
+		} else {
+			s.status.AcousticLUT.CoolerPoints = def.CoolerPoints
+		}
+		if st.AcousticLUT.AmbientDb > 0 {
+			s.status.AcousticLUT.AmbientDb = st.AcousticLUT.AmbientDb
+		}
+		if st.AcousticLUT.UpdatedAt > 0 {
+			s.status.AcousticLUT.UpdatedAt = st.AcousticLUT.UpdatedAt
+		}
+		if st.AcousticLUT.Source != "" {
+			s.status.AcousticLUT.Source = st.AcousticLUT.Source
+		}
+	}
+	if st.JointConfig != nil {
+		jc := *st.JointConfig
+		jc.LaptopWeight = clampInt(jc.LaptopWeight, 0, 100)
+		if jc.MaxDeltaRPM <= 0 {
+			jc.MaxDeltaRPM = 1200
+		}
+		jc.MaxDeltaRPM = clampInt(jc.MaxDeltaRPM, 200, 3000)
+		if jc.Mode != "fixed-offset" {
+			jc.Mode = "noise-match"
+		}
+		jc.ProtocolVersion = 1
+		s.status.JointConfig = jc
+	}
 }
 
 func (s *OmenServer) savePersistedStateLocked() {
@@ -1692,6 +2052,8 @@ func (s *OmenServer) savePersistedStateLocked() {
 		ControlMode:   s.status.ControlMode,
 		Manual:        s.status.Manual,
 		Curves:        s.status.Curves,
+		AcousticLUT:   &s.status.AcousticLUT,
+		JointConfig:   &s.status.JointConfig,
 		CpuPower: &struct {
 			PL1Watts int `json:"pl1Watts"`
 			PL2Watts int `json:"pl2Watts"`
@@ -1739,6 +2101,237 @@ func maxInt(a, b int) int {
 		return a
 	}
 	return b
+}
+
+func absInt(v int) int {
+	if v < 0 {
+		return -v
+	}
+	return v
+}
+
+func DefaultAcousticLUT(minRPM, maxRPM int) AcousticLUT {
+	if minRPM <= 0 {
+		minRPM = 1200
+	}
+	if maxRPM <= minRPM+400 {
+		maxRPM = 5800
+	}
+	span := maxRPM - minRPM
+	return AcousticLUT{
+		AmbientDb: 34.0,
+		LaptopPoints: []AcousticPoint{
+			{RPM: minRPM, NoiseDb: 4.0},
+			{RPM: minRPM + span/4, NoiseDb: 8.5},
+			{RPM: minRPM + span/2, NoiseDb: 14.0},
+			{RPM: minRPM + (span*3)/4, NoiseDb: 20.0},
+			{RPM: maxRPM, NoiseDb: 26.0},
+		},
+		CoolerPoints: []AcousticPoint{
+			{RPM: 1200, NoiseDb: 3.5},
+			{RPM: 2000, NoiseDb: 7.5},
+			{RPM: 2800, NoiseDb: 12.5},
+			{RPM: 3800, NoiseDb: 18.0},
+			{RPM: 5000, NoiseDb: 24.5},
+		},
+		Source: "default",
+	}
+}
+
+func NormalizeAcousticPoints(points []AcousticPoint) []AcousticPoint {
+	if len(points) == 0 {
+		return []AcousticPoint{}
+	}
+	clean := make([]AcousticPoint, 0, len(points))
+	for _, pt := range points {
+		rpm := clampInt(pt.RPM, 400, 9000)
+		db := pt.NoiseDb
+		if math.IsNaN(db) || math.IsInf(db, 0) {
+			continue
+		}
+		if db < 0 {
+			db = 0
+		} else if db > 80 {
+			db = 80
+		}
+		clean = append(clean, AcousticPoint{
+			RPM:     rpm,
+			NoiseDb: math.Round(db*10) / 10,
+		})
+	}
+	sort.SliceStable(clean, func(i, j int) bool {
+		return clean[i].RPM < clean[j].RPM
+	})
+	dedup := make([]AcousticPoint, 0, len(clean))
+	for _, pt := range clean {
+		if len(dedup) > 0 && absInt(dedup[len(dedup)-1].RPM-pt.RPM) < 100 {
+			dedup[len(dedup)-1] = pt
+			continue
+		}
+		dedup = append(dedup, pt)
+	}
+	return dedup
+}
+
+func UpsertAcousticPoint(points []AcousticPoint, rpm int, noiseDb float64) []AcousticPoint {
+	merged := append([]AcousticPoint(nil), points...)
+	merged = append(merged, AcousticPoint{RPM: rpm, NoiseDb: noiseDb})
+	return NormalizeAcousticPoints(merged)
+}
+
+func InterpolateNoiseDb(points []AcousticPoint, rpm int) float64 {
+	if len(points) == 0 {
+		return 0
+	}
+	if rpm <= points[0].RPM {
+		return math.Round(points[0].NoiseDb*10) / 10
+	}
+	last := points[len(points)-1]
+	if rpm >= last.RPM {
+		return math.Round(last.NoiseDb*10) / 10
+	}
+	for i := 1; i < len(points); i++ {
+		l, r := points[i-1], points[i]
+		if rpm <= r.RPM {
+			span := r.RPM - l.RPM
+			if span <= 0 {
+				return math.Round(r.NoiseDb*10) / 10
+			}
+			val := l.NoiseDb + float64(rpm-l.RPM)/float64(span)*(r.NoiseDb-l.NoiseDb)
+			return math.Round(val*10) / 10
+		}
+	}
+	return math.Round(last.NoiseDb*10) / 10
+}
+
+func InvertNoiseToRPM(points []AcousticPoint, targetDb float64, minRPM, maxRPM int) int {
+	if len(points) == 0 {
+		return clampInt((minRPM+maxRPM)/2, minRPM, maxRPM)
+	}
+	if targetDb <= points[0].NoiseDb {
+		return clampInt(points[0].RPM, minRPM, maxRPM)
+	}
+	last := points[len(points)-1]
+	if targetDb >= last.NoiseDb {
+		return clampInt(last.RPM, minRPM, maxRPM)
+	}
+	for i := 1; i < len(points); i++ {
+		l, r := points[i-1], points[i]
+		if (l.NoiseDb <= targetDb && targetDb <= r.NoiseDb) || r.RPM == l.RPM {
+			dbSpan := r.NoiseDb - l.NoiseDb
+			if math.Abs(dbSpan) < 0.05 {
+				return clampInt(r.RPM, minRPM, maxRPM)
+			}
+			ratio := (targetDb - l.NoiseDb) / dbSpan
+			if ratio < 0 {
+				ratio = 0
+			} else if ratio > 1 {
+				ratio = 1
+			}
+			rpm := int(math.Round(float64(l.RPM) + ratio*float64(r.RPM-l.RPM)))
+			rpm = ((rpm + 50) / 100) * 100
+			return clampInt(rpm, minRPM, maxRPM)
+		}
+	}
+	return clampInt(last.RPM, minRPM, maxRPM)
+}
+
+func applyJointSafetyGuard(delta int, temp float64) int {
+	if delta >= 0 {
+		return delta
+	}
+	if temp >= 88 {
+		return 0
+	}
+	if temp >= 78 {
+		factor := (88.0 - temp) / 10.0
+		return int(math.Round(float64(delta) * factor))
+	}
+	return delta
+}
+
+func (s *OmenServer) computeJointTargetsLocked(baseCPU, baseGPU int) (int, int, JointLearningStatus) {
+	avgLaptopRPM := (baseCPU + baseGPU) / 2
+	if avgLaptopRPM <= 0 {
+		avgLaptopRPM = (s.status.CPURPM + s.status.GPURPM) / 2
+	}
+	laptopNoise := InterpolateNoiseDb(s.status.AcousticLUT.LaptopPoints, avgLaptopRPM)
+
+	coolerRefRPM := 0
+	if s.status.Cooler.Connected && s.status.Cooler.RPM > 0 {
+		if strings.EqualFold(s.status.Cooler.SpeedUnit, "percent") && s.status.Cooler.RPM <= 100 {
+			coolerRefRPM = 1200 + int(math.Round(float64(s.status.Cooler.RPM)/100.0*float64(5000-1200)))
+		} else {
+			coolerRefRPM = s.status.Cooler.RPM
+		}
+	} else if s.status.HardwareMode != "live" {
+		coolerRefRPM = 2400
+	}
+
+	var coolerNoise float64
+	if coolerRefRPM > 0 {
+		coolerNoise = InterpolateNoiseDb(s.status.AcousticLUT.CoolerPoints, coolerRefRPM)
+	}
+	weightOffsetDb := (float64(clampInt(s.status.JointConfig.LaptopWeight, 0, 100)) - 50.0) / 50.0 * 8.0
+	targetLaptopDb := coolerNoise + weightOffsetDb + s.status.JointConfig.NoiseOffsetDb
+	matchedRPM := InvertNoiseToRPM(s.status.AcousticLUT.LaptopPoints, targetLaptopDb, s.status.MinFanRPM, s.status.MaxFanRPM)
+
+	status := JointLearningStatus{
+		Active:             false,
+		CoolerNoiseDb:      coolerNoise,
+		LaptopNoiseDb:      laptopNoise,
+		NoiseDiffDb:        math.Round((laptopNoise-coolerNoise)*10) / 10,
+		NoiseMatchedRPM:    matchedRPM,
+		EffectiveTargetCPU: baseCPU,
+		EffectiveTargetGPU: baseGPU,
+	}
+
+	if !s.status.JointConfig.Enabled {
+		status.Reason = "联合等噪尚未开启（当前仅展示两侧声学对比）"
+		return baseCPU, baseGPU, status
+	}
+	if coolerRefRPM == 0 {
+		status.Reason = "等待外置散热器连接并上报实时转速"
+		return baseCPU, baseGPU, status
+	}
+	if s.status.ControlMode != "curve" {
+		status.Reason = "切为「温控曲线」模式后将按等噪权重点动态微调"
+		return baseCPU, baseGPU, status
+	}
+
+	maxDelta := s.status.JointConfig.MaxDeltaRPM
+	if maxDelta <= 0 {
+		maxDelta = 1200
+	}
+	var deltaCPU, deltaGPU int
+	if s.status.JointConfig.Mode == "fixed-offset" {
+		deltaCPU = s.status.JointConfig.ExternalHookBiasRPM
+		deltaGPU = s.status.JointConfig.ExternalHookBiasRPM
+	} else {
+		deltaCPU = clampInt(matchedRPM-baseCPU, -maxDelta, maxDelta) + s.status.JointConfig.ExternalHookBiasRPM
+		deltaGPU = clampInt(matchedRPM-baseGPU, -maxDelta, maxDelta) + s.status.JointConfig.ExternalHookBiasRPM
+	}
+
+	deltaCPU = applyJointSafetyGuard(deltaCPU, s.status.CPUTemp)
+	deltaGPU = applyJointSafetyGuard(deltaGPU, s.status.GPUTemp)
+
+	effCPU := clampInt(baseCPU+deltaCPU, s.status.MinFanRPM, s.status.MaxFanRPM)
+	effGPU := clampInt(baseGPU+deltaGPU, s.status.MinFanRPM, s.status.MaxFanRPM)
+	effNoise := InterpolateNoiseDb(s.status.AcousticLUT.LaptopPoints, (effCPU+effGPU)/2)
+
+	status.Active = true
+	status.LaptopNoiseDb = effNoise
+	status.NoiseDiffDb = math.Round((effNoise-coolerNoise)*10) / 10
+	status.AppliedDeltaCPU = effCPU - baseCPU
+	status.AppliedDeltaGPU = effGPU - baseGPU
+	status.EffectiveTargetCPU = effCPU
+	status.EffectiveTargetGPU = effGPU
+	if (deltaCPU < 0 || deltaGPU < 0) && (s.status.CPUTemp >= 78 || s.status.GPUTemp >= 78) {
+		status.Reason = "高温保护已自动收窄降速幅度，优先保障散热"
+	} else {
+		status.Reason = "联合等噪动态平衡生效中"
+	}
+	return effCPU, effGPU, status
 }
 
 func main() {
