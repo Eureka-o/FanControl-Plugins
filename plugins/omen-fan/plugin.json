@@ -1,8 +1,8 @@
 {
   "id": "omen-fan",
   "name": "HP OMEN",
-  "description": "HP OMEN 笔记本双风扇独立曲线、手动调速、一键强冷与硬件状态控制插件",
-  "version": "1.0.0",
+  "description": "HP OMEN 笔记本双风扇曲线、性能模式、GPU/CPU 功耗、电池养护、屏幕加速与 OMEN Gaming Hub 兼容控制插件",
+  "version": "1.1.0",
   "runtime": "sidecar",
   "platform": "windows-amd64",
   "minCoreVersion": "3.0.0",
@@ -13,8 +13,20 @@
   "style": "ui/index.css",
   "uiSlot": "sidebar-page",
   "icon": "ui/assets/omen.png",
-  "capabilities": ["status", "fan-control", "system-telemetry"],
+  "capabilities": ["status", "fan-control", "system-telemetry", "power-control"],
   "settings": [
+    {
+      "key": "oghCompatMode",
+      "title": "OMEN Gaming Hub 兼容模式",
+      "description": "智能共存避免启动争抢与降低 WMI 冲突；仅监测保留 OGH 全权控制；积极接管主动定时保活",
+      "type": "select",
+      "default": "coexist",
+      "options": [
+        { "value": "coexist", "label": "智能共存（推荐）" },
+        { "value": "observe", "label": "仅监测（由 OGH 控制）" },
+        { "value": "takeover", "label": "积极接管（定时保活）" }
+      ]
+    },
     {
       "key": "restoreBiosOnExit",
       "title": "退出或休眠时自动恢复 BIOS 控制",

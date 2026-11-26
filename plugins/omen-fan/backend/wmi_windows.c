@@ -5,6 +5,8 @@
 
 #include "wmi_windows.h"
 #include <windows.h>
+#include <winsvc.h>
+#include <tlhelp32.h>
 #include <objbase.h>
 #include <oleauto.h>
 #include <wbemidl.h>
@@ -31,6 +33,22 @@ static void set_str(char* dst, size_t cap, const char* src) {
     if (len >= cap) len = cap - 1;
     memcpy(dst, src, len);
     dst[len] = '\0';
+}
+
+static void append_csv(char* dst, size_t cap, const char* token) {
+    if (!dst || cap == 0 || !token || token[0] == '\0') return;
+    size_t cur_len = strlen(dst);
+    size_t tok_len = strlen(token);
+    if (cur_len > 0) {
+        if (cur_len + 1 + tok_len >= cap) return;
+        dst[cur_len] = ',';
+        memcpy(dst + cur_len + 1, token, tok_len);
+        dst[cur_len + 1 + tok_len] = '\0';
+    } else {
+        if (tok_len >= cap) tok_len = cap - 1;
+        memcpy(dst, token, tok_len);
+        dst[tok_len] = '\0';
+    }
 }
 
 static void fail_probe(omen_wmi_probe_result_t* out, const char* category, const char* message, HRESULT hr) {
@@ -178,10 +196,12 @@ static HRESULT put_byte_array_prop(IWbemClassObject* obj, LPCWSTR name, const ui
     return hr;
 }
 
-static int32_t invoke_bios_128(
+static int32_t invoke_bios_method(
     IWbemServices* svc,
     BSTR obj_path,
     IWbemClassObject* data_in_cls,
+    LPCWSTR method_name_w,
+    uint32_t command,
     uint32_t command_type,
     const uint8_t* payload,
     uint32_t payload_len,
@@ -194,7 +214,7 @@ static int32_t invoke_bios_128(
     memset(out_data, 0, 128);
 
     BSTR cls_name = SysAllocString(L"hpqBIntM");
-    BSTR method_name = SysAllocString(L"hpqBIOSInt128");
+    BSTR method_name = SysAllocString(method_name_w);
     IWbemClassObject* bios_cls = NULL;
     HRESULT hr = IWbemServices_GetObject(svc, cls_name, 0, NULL, &bios_cls, NULL);
     SysFreeString(cls_name);
@@ -211,7 +231,7 @@ static int32_t invoke_bios_128(
     if (FAILED(hr) || !in_sig) {
         SysFreeString(method_name);
         set_str(err_category, 64, "wmi-error");
-        set_str(err_message, 256, "Method hpqBIOSInt128 not found on hpqBIntM.");
+        set_str(err_message, 256, "Requested hpqBIOSInt method not found on hpqBIntM.");
         return 0;
     }
 
@@ -221,7 +241,7 @@ static int32_t invoke_bios_128(
     if (FAILED(hr) || !in_params) {
         SysFreeString(method_name);
         set_str(err_category, 64, "wmi-error");
-        set_str(err_message, 256, "Failed to spawn hpqBIOSInt128 input instance.");
+        set_str(err_message, 256, "Failed to spawn hpqBIOSInt input instance.");
         return 0;
     }
 
@@ -236,7 +256,7 @@ static int32_t invoke_bios_128(
     }
 
     put_byte_array_prop(data_in, L"Sign", OMEN_SIGN, 4);
-    put_uint32_prop(data_in, L"Command", OMEN_BIOS_COMMAND);
+    put_uint32_prop(data_in, L"Command", command);
     put_uint32_prop(data_in, L"CommandType", command_type);
     put_uint32_prop(data_in, L"Size", payload_len);
     put_byte_array_prop(data_in, L"hpqBData", payload, payload_len);
@@ -256,7 +276,7 @@ static int32_t invoke_bios_128(
     SysFreeString(method_name);
     if (FAILED(hr) || !out_params) {
         set_str(err_category, 64, (hr == WBEM_E_ACCESS_DENIED || hr == E_ACCESSDENIED) ? "access-denied" : "wmi-error");
-        _snprintf(err_message, 256, "hpqBIOSInt128 failed (cmd=0x%X, hr=0x%08lX)", (unsigned)command_type, (unsigned long)hr);
+        _snprintf(err_message, 256, "hpqBIOSInt failed (cmd=0x%X, type=0x%X, hr=0x%08lX)", (unsigned)command, (unsigned)command_type, (unsigned long)hr);
         err_message[255] = '\0';
         return 0;
     }
@@ -327,6 +347,25 @@ static int32_t invoke_bios_128(
     return 1;
 }
 
+static int32_t invoke_bios_128(
+    IWbemServices* svc,
+    BSTR obj_path,
+    IWbemClassObject* data_in_cls,
+    uint32_t command_type,
+    const uint8_t* payload,
+    uint32_t payload_len,
+    uint8_t out_data[128],
+    uint32_t* out_ret_code,
+    char* err_category,
+    char* err_message
+) {
+    return invoke_bios_method(
+        svc, obj_path, data_in_cls, L"hpqBIOSInt128",
+        OMEN_BIOS_COMMAND, command_type, payload, payload_len,
+        out_data, out_ret_code, err_category, err_message
+    );
+}
+
 int32_t omen_wmi_probe(omen_wmi_probe_result_t* out) {
     if (!out) return 0;
     memset(out, 0, sizeof(*out));
@@ -392,9 +431,10 @@ cleanup:
     return out->ok;
 }
 
-int32_t omen_wmi_invoke(uint32_t command_type, const uint8_t* payload, uint32_t payload_len, omen_wmi_cmd_result_t* out) {
+int32_t omen_wmi_invoke_ex(uint32_t command, uint32_t command_type, const uint8_t* payload, uint32_t payload_len, omen_wmi_cmd_result_t* out) {
     if (!out) return 0;
     memset(out, 0, sizeof(*out));
+    if (command == 0) command = OMEN_BIOS_COMMAND;
 
     HRESULT init_hr = CoInitializeEx(NULL, COINIT_MULTITHREADED);
     bool should_uninit = (init_hr == S_OK || init_hr == S_FALSE);
@@ -412,8 +452,22 @@ int32_t omen_wmi_invoke(uint32_t command_type, const uint8_t* payload, uint32_t 
     }
 
     uint32_t ret_code = 0;
-    if (invoke_bios_128(svc, obj_path, data_in_cls, command_type, payload, payload_len,
-            out->out_data, &ret_code, out->category, out->message)) {
+    int32_t ok = invoke_bios_method(
+        svc, obj_path, data_in_cls, L"hpqBIOSInt128",
+        command, command_type, payload, payload_len,
+        out->out_data, &ret_code, out->category, out->message
+    );
+    /* BIOS code 5 means output buffer size mismatch on 4-byte queries; fall back cleanly to hpqBIOSInt4. */
+    if (!ok && ret_code == 5u) {
+        ret_code = 0;
+        ok = invoke_bios_method(
+            svc, obj_path, data_in_cls, L"hpqBIOSInt4",
+            command, command_type, payload, payload_len,
+            out->out_data, &ret_code, out->category, out->message
+        );
+    }
+
+    if (ok) {
         out->ok = 1;
         set_str(out->category, sizeof(out->category), "ok");
         set_str(out->message, sizeof(out->message), "ok");
@@ -427,4 +481,80 @@ int32_t omen_wmi_invoke(uint32_t command_type, const uint8_t* payload, uint32_t 
     if (svc) IWbemServices_Release(svc);
     if (should_uninit) CoUninitialize();
     return out->ok;
+}
+
+int32_t omen_wmi_invoke(uint32_t command_type, const uint8_t* payload, uint32_t payload_len, omen_wmi_cmd_result_t* out) {
+    return omen_wmi_invoke_ex(OMEN_BIOS_COMMAND, command_type, payload, payload_len, out);
+}
+
+int32_t omen_detect_ogh(omen_ogh_scan_result_t* out) {
+    if (!out) return 0;
+    memset(out, 0, sizeof(*out));
+
+    static const struct {
+        LPCWSTR svc_name;
+        const char* ascii_name;
+    } known_services[] = {
+        { L"HPOmenCap", "HPOmenCap" },
+        { L"HPOmenCommandCenter", "HPOmenCommandCenter" },
+        { L"HPSystemEventUtility", "HPSystemEventUtility" },
+        { L"HPAppHelperCap", "HPAppHelperCap" },
+    };
+
+    SC_HANDLE scm = OpenSCManagerW(NULL, NULL, SC_MANAGER_CONNECT);
+    if (scm) {
+        for (size_t i = 0; i < sizeof(known_services) / sizeof(known_services[0]); i++) {
+            SC_HANDLE svc = OpenServiceW(scm, known_services[i].svc_name, SERVICE_QUERY_STATUS);
+            if (!svc) continue;
+            out->installed = 1;
+            SERVICE_STATUS st;
+            if (QueryServiceStatus(svc, &st) && st.dwCurrentState == SERVICE_RUNNING) {
+                out->running = 1;
+                append_csv(out->services, sizeof(out->services), known_services[i].ascii_name);
+            }
+            CloseServiceHandle(svc);
+        }
+        CloseServiceHandle(scm);
+    }
+
+    static const struct {
+        LPCWSTR exe_name;
+        const char* ascii_name;
+        int is_tuning_tool;
+    } known_procs[] = {
+        { L"OmenCommandCenterBackground.exe", "OmenCommandCenterBackground", 0 },
+        { L"OmenCap.exe", "OmenCap", 0 },
+        { L"OmenCommandCenter.exe", "OmenCommandCenter", 0 },
+        { L"OMEN Command Center.exe", "OMEN Command Center", 0 },
+        { L"omenmqtt.exe", "omenmqtt", 0 },
+        { L"OmenInstallMonitor.exe", "OmenInstallMonitor", 0 },
+        { L"OmenLightStudio.exe", "OmenLightStudio", 0 },
+        { L"ThrottleStop.exe", "ThrottleStop", 1 },
+        { L"XTU.exe", "Intel XTU", 1 },
+        { L"XTU3Service.exe", "XTU3Service", 1 },
+    };
+
+    HANDLE snap = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+    if (snap != INVALID_HANDLE_VALUE) {
+        PROCESSENTRY32W pe;
+        pe.dwSize = sizeof(pe);
+        if (Process32FirstW(snap, &pe)) {
+            do {
+                for (size_t i = 0; i < sizeof(known_procs) / sizeof(known_procs[0]); i++) {
+                    if (_wcsicmp(pe.szExeFile, known_procs[i].exe_name) == 0) {
+                        if (known_procs[i].is_tuning_tool) {
+                            append_csv(out->tuning_tools, sizeof(out->tuning_tools), known_procs[i].ascii_name);
+                        } else {
+                            out->installed = 1;
+                            out->running = 1;
+                            append_csv(out->processes, sizeof(out->processes), known_procs[i].ascii_name);
+                        }
+                        break;
+                    }
+                }
+            } while (Process32NextW(snap, &pe));
+        }
+        CloseHandle(snap);
+    }
+    return 1;
 }

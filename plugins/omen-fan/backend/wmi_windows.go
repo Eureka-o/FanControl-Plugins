@@ -4,7 +4,7 @@ package main
 
 /*
 #cgo CFLAGS: -Wall -O2
-#cgo LDFLAGS: -lole32 -loleaut32 -lwbemuuid -static-libgcc
+#cgo LDFLAGS: -lole32 -loleaut32 -lwbemuuid -ladvapi32 -static-libgcc
 #include "wmi_windows.h"
 */
 import "C"
@@ -14,6 +14,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"runtime"
+	"strings"
 	"sync"
 	"unsafe"
 )
@@ -64,6 +65,25 @@ func cBytes(buf [128]C.uint8_t) []byte {
 	return out
 }
 
+func splitUniqueCSV(raw string) []string {
+	parts := strings.Split(raw, ",")
+	seen := make(map[string]struct{}, len(parts))
+	out := make([]string, 0, len(parts))
+	for _, p := range parts {
+		trimmed := strings.TrimSpace(p)
+		if trimmed == "" {
+			continue
+		}
+		key := strings.ToLower(trimmed)
+		if _, exists := seen[key]; exists {
+			continue
+		}
+		seen[key] = struct{}{}
+		out = append(out, trimmed)
+	}
+	return out
+}
+
 // ProbeHardware reads OMEN WMI capability and fan telemetry structures cleanly.
 func ProbeHardware() WMIProbeResult {
 	var res C.omen_wmi_probe_result_t
@@ -92,31 +112,46 @@ func ProbeHardware() WMIProbeResult {
 	return parsed
 }
 
-// InvokeBIOSCommand executes an OMEN hpqBIOSInt128 command on the COM thread.
+// InvokeBIOSCommand executes an OMEN hpqBIOSInt command with default Command 0x20008 on the COM thread.
 func InvokeBIOSCommand(commandType uint32, payload []byte) WMICommandResult {
+	return InvokeBIOSCommandEx(biosCmdDefault, commandType, payload)
+}
+
+// InvokeBIOSCommandEx executes an OMEN hpqBIOSInt command on the COM thread.
+func InvokeBIOSCommandEx(command, commandType uint32, payload []byte) WMICommandResult {
 	var res C.omen_wmi_cmd_result_t
 	var ptr *C.uint8_t
 	if len(payload) > 0 {
 		ptr = (*C.uint8_t)(unsafe.Pointer(&payload[0]))
 	}
 	runOnWMIThread(func() {
-		C.omen_wmi_invoke(C.uint32_t(commandType), ptr, C.uint32_t(len(payload)), &res)
+		C.omen_wmi_invoke_ex(C.uint32_t(command), C.uint32_t(commandType), ptr, C.uint32_t(len(payload)), &res)
 	})
-	out := WMICommandResult{
+	return WMICommandResult{
 		OK:             res.ok != 0,
 		BiosReturnCode: uint32(res.bios_return_code),
 		Category:       cStr(res.category[:]),
 		Message:        cStr(res.message[:]),
 		Data:           cBytes(res.out_data),
 	}
-	return out
+}
+
+// DetectOGHEnvironment checks whether OMEN Gaming Hub services/processes or tuning tools are active.
+func DetectOGHEnvironment() OGHSnapshot {
+	var res C.omen_ogh_scan_result_t
+	C.omen_detect_ogh(&res)
+	return OGHSnapshot{
+		Installed:           res.installed != 0,
+		Running:             res.running != 0,
+		Services:            splitUniqueCSV(cStr(res.services[:])),
+		Processes:           splitUniqueCSV(cStr(res.processes[:])),
+		ExternalTuningTools: splitUniqueCSV(cStr(res.tuning_tools[:])),
+	}
 }
 
 func readHostSystemInfo() (model string) {
-	// Keep sidecar startup instant; model string can be enriched lazily if needed.
 	return ""
 }
 
-// ensure encoding/json imported cleanly if needed later
 var _ = json.Marshal
 var _ = fmt.Sprintf

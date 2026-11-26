@@ -17,3 +17,11 @@ func InvokeBIOSCommand(commandType uint32, payload []byte) WMICommandResult {
 		Message:  "non-windows",
 	}
 }
+
+func InvokeBIOSCommandEx(command, commandType uint32, payload []byte) WMICommandResult {
+	return InvokeBIOSCommand(commandType, payload)
+}
+
+func DetectOGHEnvironment() OGHSnapshot {
+	return OGHSnapshot{}
+}
