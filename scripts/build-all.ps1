@@ -14,18 +14,7 @@ $packagesDir = Join-Path $distRoot 'packages'
 New-Item -ItemType Directory -Path $packagesDir -Force | Out-Null
 
 if ([string]::IsNullOrWhiteSpace($ThemesSourceDir)) {
-    $localThemes = Join-Path $repoRoot 'themes'
-    $hasLocalThemes = (Test-Path -LiteralPath $localThemes -PathType Container) -and (@(Get-ChildItem -LiteralPath $localThemes -Directory -ErrorAction SilentlyContinue | Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'theme.json') -PathType Leaf }).Count -gt 0)
-    if ($hasLocalThemes) {
-        $ThemesSourceDir = $localThemes
-    } else {
-        $siblingThemes = [System.IO.Path]::GetFullPath((Join-Path $repoRoot '..\FanControlPortable\themes'))
-        if (Test-Path -LiteralPath $siblingThemes -PathType Container) {
-            $ThemesSourceDir = $siblingThemes
-        } else {
-            $ThemesSourceDir = $localThemes
-        }
-    }
+    $ThemesSourceDir = Join-Path $repoRoot 'themes'
 }
 
 $rtssOutJson = & (Join-Path $repoRoot 'plugins\rtss-osd\build.ps1') -OutPackagesDir $packagesDir | Out-String

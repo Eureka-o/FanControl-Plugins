@@ -42,13 +42,42 @@ if (Test-Path -LiteralPath $destZip) {
     Remove-Item -LiteralPath $destZip -Force
 }
 
+Add-Type -AssemblyName System.IO.Compression
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+
+$rootFull = $resolvedSource.TrimEnd([System.IO.Path]::DirectorySeparatorChar, [System.IO.Path]::AltDirectorySeparatorChar)
 $compressed = $false
 for ($attempt = 1; $attempt -le 4; $attempt++) {
     try {
         if (Test-Path -LiteralPath $destZip) {
             Remove-Item -LiteralPath $destZip -Force -ErrorAction SilentlyContinue
         }
-        Compress-Archive -Path (Join-Path $resolvedSource '*') -DestinationPath $destZip -CompressionLevel Optimal
+        $zipStream = [System.IO.File]::Open($destZip, [System.IO.FileMode]::CreateNew, [System.IO.FileAccess]::ReadWrite, [System.IO.FileShare]::None)
+        try {
+            $archive = New-Object System.IO.Compression.ZipArchive($zipStream, [System.IO.Compression.ZipArchiveMode]::Create, $false)
+            try {
+                foreach ($file in (Get-ChildItem -LiteralPath $rootFull -Recurse -File | Sort-Object FullName)) {
+                    $relativePath = $file.FullName.Substring($rootFull.Length + 1).Replace('\', '/')
+                    $entry = $archive.CreateEntry($relativePath, [System.IO.Compression.CompressionLevel]::Optimal)
+                    $entry.LastWriteTime = $file.LastWriteTime
+                    $entryStream = $entry.Open()
+                    try {
+                        $fileStream = [System.IO.File]::Open($file.FullName, [System.IO.FileMode]::Open, [System.IO.FileAccess]::Read, [System.IO.FileShare]::ReadWrite)
+                        try {
+                            $fileStream.CopyTo($entryStream)
+                        } finally {
+                            $fileStream.Dispose()
+                        }
+                    } finally {
+                        $entryStream.Dispose()
+                    }
+                }
+            } finally {
+                $archive.Dispose()
+            }
+        } finally {
+            $zipStream.Dispose()
+        }
         $compressed = $true
         break
     } catch {
