@@ -1,6 +1,6 @@
 {
     "schemaVersion":  1,
-    "updatedAt":  "2026-11-26T18:33:08Z",
+    "updatedAt":  "2026-12-08T19:51:00Z",
     "plugins":  [
                     {
                         "id":  "rtss-osd",
@@ -57,6 +57,57 @@
                                      "omen",
                                      "hp",
                                      "fan-curve"
+                                 ],
+                        "restartRequired":  false
+                    },
+                    {
+                        "id":  "driver-hkc-f50pro",
+                        "name":  "HKC F50 Pro",
+                        "description":  "HKC F50 Pro 散热器外置 HID 驱动（支持 0.1% PWM 控速、真实 RPM 转速回读、0% 停转、20% 起转保护、智能启停与关机延时）",
+                        "version":  "1.0.0",
+                        "category":  "device-driver",
+                        "runtime":  "lua-driver",
+                        "role":  "primary-cooler",
+                        "deviceFamily":  "hkc-f50pro",
+                        "transport":  "hid",
+                        "uiSlot":  "none",
+                        "platform":  "any",
+                        "minCoreVersion":  "3.1.0",
+                        "protocolVersion":  1,
+                        "hostApiVersion":  1,
+                        "author":  "Eureka-o",
+                        "homepage":  "https://github.com/Eureka-o/FanControl-Plugins",
+                        "downloadUrl":  "https://github.com/Eureka-o/FanControl-Plugins/releases/download/driver-hkc-f50pro-v1.0.0/driver-hkc-f50pro-v1.0.0-any.zip",
+                        "sha256":  "3ffa7367fa3a8f041e7709c733642bec05b7d7ad4f222e9906dc51ced722910a",
+                        "size":  4188,
+                        "capabilities":  [
+                                             "hid",
+                                             "read",
+                                             "setSpeed",
+                                             "smartStartStop",
+                                             "shutdownDelay"
+                                         ],
+                        "hardwareMatch":  {
+                                              "hid":  [
+                                                          {
+                                                              "vid":  "0x4348",
+                                                              "pid":  "0xF500",
+                                                              "usagePage":  "0xFF00",
+                                                              "usage":  "0x0001"
+                                                          }
+                                                      ],
+                                              "excludeHid":  [
+                                                                 {
+                                                                     "vid":  "0x4348",
+                                                                     "pid":  "0xF501"
+                                                                 }
+                                                             ]
+                                          },
+                        "tags":  [
+                                     "hkc",
+                                     "f50pro",
+                                     "hid",
+                                     "device-driver"
                                  ],
                         "restartRequired":  false
                     }

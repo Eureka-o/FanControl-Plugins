@@ -1,0 +1,127 @@
+{
+  "id": "driver-hkc-f50pro",
+  "name": "HKC F50 Pro",
+  "version": "1.0.0",
+  "platform": "any",
+  "minCoreVersion": "3.1.0",
+  "protocolVersion": 1,
+  "hostApiVersion": 1,
+  "runtime": "lua-driver",
+  "role": "primary-cooler",
+  "uiSlot": "none",
+  "entry": "driver.lua",
+  "author": "Eureka-o",
+  "homepage": "https://github.com/Eureka-o/FanControl-Plugins",
+  "capabilities": [
+    "hid",
+    "read",
+    "setSpeed",
+    "smartStartStop",
+    "shutdownDelay"
+  ],
+  "description": "HKC F50 Pro 散热器外置 HID 驱动（支持 0.1% PWM 控速、真实 RPM 转速回读、0% 停转、20% 起转保护、智能启停与关机延时）",
+  "driver": {
+    "deviceFamily": "hkc-f50pro",
+    "transport": "hid",
+    "transportPriority": 80,
+    "controlUnit": "percent_1000",
+    "telemetryUnit": "rpm",
+    "hostControlsSpeed": true,
+    "supportsZeroTarget": true,
+    "minActiveTarget": 200,
+    "maxTarget": 1000,
+    "keepaliveIntervalMs": 1500,
+    "telemetryPollMs": 300,
+    "stallDetectDurationMs": 18000,
+    "hardwareMatch": {
+      "hid": [
+        {
+          "vid": "0x4348",
+          "pid": "0xF500",
+          "usagePage": "0xFF00",
+          "usage": "0x0001"
+        }
+      ],
+      "excludeHid": [
+        {
+          "vid": "0x4348",
+          "pid": "0xF501"
+        }
+      ]
+    }
+  },
+  "settings": [
+    {
+      "key": "smartStartStop",
+      "title": "智能启停",
+      "titleI18n": {
+        "zh-CN": "智能启停",
+        "en-US": "Smart Start/Stop",
+        "ja-JP": "スマート発停"
+      },
+      "description": "系统睡眠或软件停止控速后自动停转（关闭时断流将回退至约 1800 RPM 默认转速）",
+      "descriptionI18n": {
+        "zh-CN": "系统睡眠或软件停止控速后自动停转（关闭时断流将回退至约 1800 RPM 默认转速）",
+        "en-US": "Stop fan automatically on sleep or host timeout (falls back to ~1800 RPM when disabled)",
+        "ja-JP": "スリープや通信停止時にファンを自動停止（無効時は約1800 RPMの既定回転数に復帰）"
+      },
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "delayOffSec",
+      "title": "关机延时关闭",
+      "titleI18n": {
+        "zh-CN": "关机延时关闭",
+        "en-US": "Shutdown Delay Off",
+        "ja-JP": "シャットダウン遅延停止"
+      },
+      "description": "系统关机时散热器继续运行指定时长后由固件自动停转",
+      "descriptionI18n": {
+        "zh-CN": "系统关机时散热器继续运行指定时长后由固件自动停转",
+        "en-US": "Keep cooler running for the selected duration after shutdown before firmware stops it",
+        "ja-JP": "シャットダウン後に指定時間だけ稼働してからファームウェアで自動停止します"
+      },
+      "type": "select",
+      "default": "10",
+      "options": [
+        {
+          "label": "关闭",
+          "labelI18n": {
+            "zh-CN": "关闭",
+            "en-US": "Off",
+            "ja-JP": "オフ"
+          },
+          "value": "0"
+        },
+        {
+          "label": "10 秒",
+          "labelI18n": {
+            "zh-CN": "10 秒",
+            "en-US": "10s",
+            "ja-JP": "10 秒"
+          },
+          "value": "10"
+        },
+        {
+          "label": "30 秒",
+          "labelI18n": {
+            "zh-CN": "30 秒",
+            "en-US": "30s",
+            "ja-JP": "30 秒"
+          },
+          "value": "30"
+        },
+        {
+          "label": "60 秒",
+          "labelI18n": {
+            "zh-CN": "60 秒",
+            "en-US": "60s",
+            "ja-JP": "60 秒"
+          },
+          "value": "60"
+        }
+      ]
+    }
+  ]
+}

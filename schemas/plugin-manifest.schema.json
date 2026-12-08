@@ -10,8 +10,10 @@
     "platform": { "type": "string", "minLength": 1 },
     "minCoreVersion": { "type": "string" },
     "protocolVersion": { "type": "integer", "minimum": 1 },
-    "runtime": { "type": "string", "enum": ["inproc-dll", "sidecar", "frontend-only"] },
+    "runtime": { "type": "string", "enum": ["inproc-dll", "sidecar", "frontend-only", "lua-driver"] },
+    "role": { "type": "string", "enum": ["primary-cooler", "auxiliary-controller"] },
     "uiSlot": { "type": "string", "enum": ["sidebar-page", "settings-panel", "none"] },
+    "entry": { "type": "string" },
     "backend": { "type": "string" },
     "frontend": { "type": "string" },
     "style": { "type": "string" },
@@ -21,6 +23,25 @@
     "hostApiVersion": { "type": "integer", "minimum": 1 },
     "capabilities": { "type": "array", "items": { "type": "string" } },
     "description": { "type": "string" },
+    "driver": {
+      "type": "object",
+      "required": ["deviceFamily", "transport"],
+      "properties": {
+        "deviceFamily": { "type": "string", "minLength": 1 },
+        "transport": { "type": "string", "enum": ["hid", "usb", "ble", "serial", "wifi", "sidecar"] },
+        "transportPriority": { "type": "integer" },
+        "controlUnit": { "type": "string", "enum": ["rpm", "percent_1000", "percent", "gear_only"] },
+        "telemetryUnit": { "type": "string", "enum": ["rpm", "percent", "none"] },
+        "hostControlsSpeed": { "type": "boolean" },
+        "supportsZeroTarget": { "type": "boolean" },
+        "minActiveTarget": { "type": "integer" },
+        "maxTarget": { "type": "integer" },
+        "keepaliveIntervalMs": { "type": "integer" },
+        "telemetryPollMs": { "type": "integer" },
+        "stallDetectDurationMs": { "type": "integer" },
+        "hardwareMatch": { "type": "object" }
+      }
+    },
     "settings": {
       "type": "array",
       "items": {
@@ -29,8 +50,10 @@
         "properties": {
           "key": { "type": "string", "pattern": "^[a-zA-Z0-9_-]+$" },
           "title": { "type": "string", "minLength": 1 },
+          "titleI18n": { "type": "object", "additionalProperties": { "type": "string" } },
           "description": { "type": "string" },
-          "type": { "type": "string", "enum": ["boolean", "string", "number", "select"] },
+          "descriptionI18n": { "type": "object", "additionalProperties": { "type": "string" } },
+          "type": { "type": "string", "enum": ["boolean", "string", "number", "select", "slider"] },
           "default": {},
           "options": {
             "type": "array",
@@ -39,6 +62,7 @@
               "required": ["label", "value"],
               "properties": {
                 "label": { "type": "string" },
+                "labelI18n": { "type": "object", "additionalProperties": { "type": "string" } },
                 "value": { "type": "string" }
               }
             }
