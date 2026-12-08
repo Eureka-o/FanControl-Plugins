@@ -1,6 +1,6 @@
 {
     "schemaVersion":  1,
-    "updatedAt":  "2026-12-08T19:51:00Z",
+    "updatedAt":  "2026-12-08T20:00:00Z",
     "plugins":  [
                     {
                         "id":  "rtss-osd",
@@ -59,7 +59,9 @@
                                      "fan-curve"
                                  ],
                         "restartRequired":  false
-                    },
+                    }
+                ],
+    "drivers":  [
                     {
                         "id":  "driver-hkc-f50pro",
                         "name":  "HKC F50 Pro",

@@ -24,6 +24,7 @@ $omenOutJson = & (Join-Path $repoRoot 'plugins\omen-fan\build.ps1') -OutPackages
 $omenInfo = $omenOutJson | ConvertFrom-Json
 
 $prevPluginsMap = @{}
+$prevDriversMap = @{}
 $prevThemesMap = @{}
 $prevCatalogPath = Join-Path $repoRoot 'catalog.json'
 if (-not $RefreshReleaseHashes -and (Test-Path -LiteralPath $prevCatalogPath -PathType Leaf)) {
@@ -32,10 +33,46 @@ if (-not $RefreshReleaseHashes -and (Test-Path -LiteralPath $prevCatalogPath -Pa
         foreach ($p in @($prevCatalog.plugins)) {
             $prevPluginsMap["$($p.id)@$($p.version)"] = $p
         }
+        foreach ($d in @($prevCatalog.drivers)) {
+            $prevDriversMap["$($d.id)@$($d.version)"] = $d
+        }
         foreach ($t in @($prevCatalog.themes)) {
             $prevThemesMap["$($t.id)@$($t.version)"] = $t
         }
     } catch {}
+}
+
+$driverPackages = @()
+$driversDir = Join-Path $repoRoot 'drivers'
+if (Test-Path -LiteralPath $driversDir -PathType Container) {
+    $driverDirs = Get-ChildItem -LiteralPath $driversDir -Directory | Sort-Object Name
+    foreach ($dir in $driverDirs) {
+        $manifestPath = Join-Path $dir.FullName 'plugin.json'
+        $buildScript = Join-Path $dir.FullName 'build.ps1'
+        if (-not (Test-Path -LiteralPath $manifestPath -PathType Leaf) -or -not (Test-Path -LiteralPath $buildScript -PathType Leaf)) {
+            continue
+        }
+        $meta = Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        $drvJson = & $buildScript -OutPackagesDir $packagesDir | Out-String
+        $drvInfo = $drvJson | ConvertFrom-Json
+        $dKey = "$($drvInfo.Id)@$($drvInfo.Version)"
+        $remoteSha = [string]$drvInfo.Sha256
+        $remoteSize = [int64]$drvInfo.Size
+        if (-not $RefreshReleaseHashes -and $prevDriversMap.ContainsKey($dKey)) {
+            $remoteSha = [string]$prevDriversMap[$dKey].sha256
+            $remoteSize = [int64]$prevDriversMap[$dKey].size
+        }
+        $driverPackages += [PSCustomObject]@{
+            Meta         = $meta
+            Id           = [string]$drvInfo.Id
+            Version      = [string]$drvInfo.Version
+            ZipName      = [System.IO.Path]::GetFileName($drvInfo.ZipPath)
+            LocalSha256  = [string]$drvInfo.Sha256
+            LocalSize    = [int64]$drvInfo.Size
+            RemoteSha256 = $remoteSha
+            RemoteSize   = $remoteSize
+        }
+    }
 }
 
 $themePackages = @()
@@ -105,6 +142,40 @@ function New-CatalogObject {
         }
     }
 
+    $driverEntries = @()
+    foreach ($dp in $driverPackages) {
+        $drvUrl = if ($Local) { "packages/$($dp.ZipName)" } else { "$ReleaseBaseUrl/$($dp.Id)-v$($dp.Version)/$($dp.ZipName)" }
+        $drvMeta = $dp.Meta
+        $drvEntry = [ordered]@{
+            id              = $dp.Id
+            name            = [string]$drvMeta.name
+            description     = [string]$drvMeta.description
+            version         = $dp.Version
+            category        = 'device-driver'
+            runtime         = [string]$drvMeta.runtime
+            role            = [string]$(if ($drvMeta.role) { $drvMeta.role } else { 'primary-cooler' })
+            deviceFamily    = [string]$drvMeta.driver.deviceFamily
+            transport       = [string]$drvMeta.driver.transport
+            uiSlot          = [string]$(if ($drvMeta.uiSlot) { $drvMeta.uiSlot } else { 'none' })
+            platform        = [string]$(if ($drvMeta.platform) { $drvMeta.platform } else { 'any' })
+            minCoreVersion  = [string]$(if ($drvMeta.minCoreVersion) { $drvMeta.minCoreVersion } else { '3.1.0' })
+            protocolVersion = [int]$(if ($drvMeta.protocolVersion) { $drvMeta.protocolVersion } else { 1 })
+            hostApiVersion  = [int]$(if ($drvMeta.hostApiVersion) { $drvMeta.hostApiVersion } else { 1 })
+            author          = [string]$(if ($drvMeta.author) { $drvMeta.author } else { 'Eureka-o' })
+            homepage        = [string]$(if ($drvMeta.homepage) { $drvMeta.homepage } else { 'https://github.com/Eureka-o/FanControl-Plugins' })
+            downloadUrl     = $drvUrl
+            sha256          = $(if ($Local) { $dp.LocalSha256 } else { $dp.RemoteSha256 })
+            size            = $(if ($Local) { $dp.LocalSize } else { $dp.RemoteSize })
+            capabilities    = @($drvMeta.capabilities)
+        }
+        if ($drvMeta.driver -and $drvMeta.driver.hardwareMatch) {
+            $drvEntry['hardwareMatch'] = $drvMeta.driver.hardwareMatch
+        }
+        $drvEntry['tags'] = @([string]$drvMeta.driver.deviceFamily, [string]$drvMeta.driver.transport, 'device-driver')
+        $drvEntry['restartRequired'] = $false
+        $driverEntries += $drvEntry
+    }
+
     $themeEntries = @()
     foreach ($tp in $themePackages) {
         $themeUrl = if ($Local) { "packages/$($tp.ZipName)" } else { "$ReleaseBaseUrl/$ThemeReleaseTag/$($tp.ZipName)" }
@@ -170,6 +241,7 @@ function New-CatalogObject {
                 restartRequired = $false
             }
         )
+        drivers       = $driverEntries
         themes        = $themeEntries
     }
 }

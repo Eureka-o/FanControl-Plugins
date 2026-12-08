@@ -1,17 +1,19 @@
-# FanControl 插件与主题仓库 (`FanControl-Plugins`)
+# FanControl 插件、设备驱动与主题仓库 (`FanControl-Plugins`)
 
-本仓库统一管理 **FanControl** 的插件源码、扩展主题包、制作规范与模板，以及打包和校验工具（对应目录索引 `catalog.json`，`schemaVersion: 1`）。
+本仓库统一管理 **FanControl** 的功能插件、外置设备驱动、扩展主题包、制作规范与模板，以及打包和校验工具（对应目录索引 `catalog.json`，`schemaVersion: 1`，顶层按 `plugins` / `drivers` / `themes` 独立分组）。
 
-> **Official Plugins & Themes Repository** for [FanControlPortable](https://github.com/Eureka-o/FanControlPortable): plugin packages, UI themes, DIY guides, C ABI SDK, JSON schemas, and packaging/verification tools.
+> **Official Plugins, Device Drivers & Themes Repository** for [FanControlPortable](https://github.com/Eureka-o/FanControlPortable): plugin packages, external Lua/sidecar cooler drivers, UI themes, DIY guides, C ABI SDK, JSON schemas, and packaging/verification tools.
 
 ## 目录结构 / Directory Layout
 
 ```text
 FanControl-Plugins/
-├─ catalog.json                  # 官方插件与主题目录索引 (schemaVersion: 1)
-├─ plugins/                      # 官方插件源码与打包清单 ([说明](plugins/README.md))
+├─ catalog.json                  # 官方目录索引 (schemaVersion: 1 · plugins / drivers / themes 独立分组)
+├─ plugins/                      # 官方功能插件源码与打包清单 ([说明](plugins/README.md))
 │  ├─ rtss-osd/                  # RTSS OSD (inproc-dll · settings-panel)
 │  └─ omen-fan/                  # HP OMEN (sidecar · sidebar-page)
+├─ drivers/                      # 外置设备驱动源码与打包清单 ([说明](drivers/README.md))
+│  └─ driver-hkc-f50pro/         # HKC F50 Pro (lua-driver · HID 0.1% PWM / RPM)
 ├─ themes/                       # 官方可下载主题源码与资源 ([说明](themes/README.md))
 ├─ docs/                         # 主题制作说明、模板与插件开发指南 ([文档索引](docs/README.md))
 │  ├─ theme-diy-guide.md         # 主题 DIY 完整指南 (Markdown)
@@ -35,6 +37,16 @@ FanControl-Plugins/
 | `omen-fan` | HP OMEN | `sidecar` | `sidebar-page` | `1.1.0` | HP OMEN 笔记本双风扇曲线、性能模式、GPU/CPU 功耗、电池养护、屏幕加速与 OMEN Gaming Hub 兼容控制插件 | [plugins/omen-fan](plugins/omen-fan) |
 
 详细构建方式与运行时分类见 [插件目录说明](plugins/README.md) 与 [插件开发与打包指南](docs/plugin-dev-guide.md)。
+
+## 设备驱动一览 / Official Device Drivers
+
+外置设备驱动独立存放于 `drivers/` 目录并在 `catalog.json` 中归入顶层 `drivers` 分组，与功能插件目录（`plugins/`）完全隔离，不会被插件市场检索或加载。
+
+| ID | 设备名称 | 运行形态 (`runtime`) | 传输方式 (`transport`) | 当前版本 | 说明 | 目录 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `driver-hkc-f50pro` | HKC F50 Pro | `lua-driver` | `hid` | `1.0.0` | HKC F50 Pro 散热器外置 HID 驱动（支持 0.1% PWM 控速、真实 RPM 转速回读、0% 停转、20% 起转保护、智能启停与关机延时） | [drivers/driver-hkc-f50pro](drivers/driver-hkc-f50pro) |
+
+新设备驱动编写、调试与提交流程见 [设备驱动目录说明](drivers/README.md)。
 
 ## 主题一览 / Official Themes
 
