@@ -1,6 +1,6 @@
 {
     "schemaVersion":  1,
-    "updatedAt":  "2026-12-09T22:26:14+08:00",
+    "updatedAt":  "2026-12-10T00:04:00+08:00",
     "plugins":  [
                     {
                         "id":  "rtss-osd",
@@ -66,7 +66,7 @@
                         "id":  "driver-hkc-f50pro",
                         "name":  "HKC F50 Pro",
                         "description":  "HKC F50 Pro 散热器外置 HID 驱动（支持 0.1% PWM 控速、真实 RPM 转速回读、0% 停转、20% 起转保护、智能启停与关机延时）",
-                        "version":  "1.0.2",
+                        "version":  "1.0.4",
                         "category":  "device-driver",
                         "runtime":  "lua-driver",
                         "role":  "primary-cooler",
@@ -79,8 +79,8 @@
                         "hostApiVersion":  1,
                         "author":  "Eureka-o",
                         "homepage":  "https://github.com/Eureka-o/FanControl-Plugins",
-                        "downloadUrl":  "https://github.com/Eureka-o/FanControl-Plugins/releases/download/driver-hkc-f50pro-v1.0.2/driver-hkc-f50pro-v1.0.2-any.zip",
-                        "sha256":  "90f379594997e1c272ab6a28a8900481e209c341ee310755f4371af7f1b04c8d",
+                        "downloadUrl":  "https://github.com/Eureka-o/FanControl-Plugins/releases/download/driver-hkc-f50pro-v1.0.4/driver-hkc-f50pro-v1.0.4-any.zip",
+                        "sha256":  "30181bef7309bfcaf2ab931878ee78f32efe8d8d6f2aeee792021cd20bc186f9",
                         "size":  4354,
                         "capabilities":  [
                                              "hid",

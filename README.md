@@ -44,7 +44,7 @@ FanControl-Plugins/
 
 | ID | 设备名称 | 运行形态 (`runtime`) | 传输方式 (`transport`) | 当前版本 | 说明 | 目录 |
 | --- | --- | --- | --- | --- | --- | --- |
-| `driver-hkc-f50pro` | HKC F50 Pro | `lua-driver` | `hid` | `1.0.2` | HKC F50 Pro 散热器外置 HID 驱动（支持 0.1% PWM 控速、真实 RPM 转速回读、0% 停转、20% 起转保护、智能启停与关机延时） | [drivers/driver-hkc-f50pro](drivers/driver-hkc-f50pro) |
+| `driver-hkc-f50pro` | HKC F50 Pro | `lua-driver` | `hid` | `1.0.4` | HKC F50 Pro 散热器外置 HID 驱动（支持 0.1% PWM 控速、真实 RPM 转速回读、0% 停转、20% 起转保护、智能启停与关机延时） | [drivers/driver-hkc-f50pro](drivers/driver-hkc-f50pro) |
 
 新设备驱动编写、调试与提交流程见 [设备驱动目录说明](drivers/README.md)。
 
