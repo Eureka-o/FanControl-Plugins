@@ -1,6 +1,6 @@
 {
     "schemaVersion":  1,
-    "updatedAt":  "2026-12-10T00:04:00+08:00",
+    "updatedAt":  "2026-12-10T00:12:15+08:00",
     "plugins":  [
                     {
                         "id":  "rtss-osd",
@@ -80,8 +80,8 @@
                         "author":  "Eureka-o",
                         "homepage":  "https://github.com/Eureka-o/FanControl-Plugins",
                         "downloadUrl":  "https://github.com/Eureka-o/FanControl-Plugins/releases/download/driver-hkc-f50pro-v1.0.4/driver-hkc-f50pro-v1.0.4-any.zip",
-                        "sha256":  "30181bef7309bfcaf2ab931878ee78f32efe8d8d6f2aeee792021cd20bc186f9",
-                        "size":  4354,
+                        "sha256":  "4eaf87e97f5fce0bf3bf325df30c72e3c47dabee61990d0362a15ed8facc66ae",
+                        "size":  4379,
                         "capabilities":  [
                                              "hid",
                                              "read",
