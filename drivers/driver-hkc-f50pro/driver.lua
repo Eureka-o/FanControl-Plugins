@@ -79,10 +79,10 @@ local function build_control_frame(pwm, flags, power_event, delay_gear)
   frame[4] = 0x5A
   frame[5] = host.bytes.band(flags or 0, 0xFF)
   frame[6] = host.bytes.band(power_event or 0, 0xFF)
-  frame[7] = host.bytes.sum8(frame, 1, 6)
+  frame[7] = host.bytes.sum8(frame, 2, 6)
   frame[8] = 0xA5
   frame[9] = host.bytes.band(delay_gear or 0, 0xFF)
-  frame[10] = host.bytes.sum8(frame, 1, 9)
+  frame[10] = host.bytes.sum8(frame, 2, 9)
   return frame
 end
 

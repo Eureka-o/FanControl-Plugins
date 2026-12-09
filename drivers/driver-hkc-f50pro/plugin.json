@@ -1,7 +1,7 @@
 {
   "id": "driver-hkc-f50pro",
   "name": "HKC F50 Pro",
-  "version": "1.0.2",
+  "version": "1.0.4",
   "platform": "any",
   "minCoreVersion": "3.1.0",
   "protocolVersion": 1,
