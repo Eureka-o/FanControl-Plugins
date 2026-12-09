@@ -86,6 +86,18 @@ local function build_control_frame(pwm, flags, power_event, delay_gear)
   return frame
 end
 
+local function write_control_frame(frame, timeout_ms)
+  -- HKC can ignore an interrupt write even when Windows reports success.
+  local write = host.hid.set_output_report or host.hid.write_with_fallback
+  local ok, err = write(handle, frame, timeout_ms)
+  if not ok then
+    local message = "HKC F50 Pro HID output write failed: " .. tostring(err)
+    host.log("warn", message)
+    return false, message
+  end
+  return true, nil
+end
+
 local function parse_telemetry(rep)
   if type(rep) ~= "table" or #rep < 7 or rep[1] ~= REPORT_IN_ID then
     return nil, "HKC F50 Pro invalid input report header"
@@ -171,10 +183,13 @@ function M.set_target(value, unit)
     return false, "HKC F50 Pro device is not connected"
   end
   local pwm = clamp_pwm(value, unit)
-  last_pwm = pwm
-  has_target = true
   local frame = build_control_frame(pwm, normal_flags(), 0, 0)
-  return host.hid.write_with_fallback(handle, frame, 700)
+  local ok, err = write_control_frame(frame, 700)
+  if ok then
+    last_pwm = pwm
+    has_target = true
+  end
+  return ok, err
 end
 
 function M.keepalive(current_target, unit)
@@ -191,7 +206,7 @@ function M.apply_settings(settings)
     return true, nil
   end
   local frame = build_control_frame(last_pwm, normal_flags(), 0, 0)
-  return host.hid.write_with_fallback(handle, frame, 700)
+  return write_control_frame(frame, 700)
 end
 
 function M.on_power_event(event)
@@ -204,7 +219,7 @@ function M.on_power_event(event)
       return true, nil
     end
     local frame = build_control_frame(last_pwm, 0x01, 2, 0)
-    return host.hid.write_with_fallback(handle, frame, 250)
+    return write_control_frame(frame, 250)
   elseif event == "shutdown" then
     -- Verified on hardware: bit1=1 (delay off) operates independently of bit0=1 (smart stop).
     local delay_enabled, delay_gear = resolve_delay_gear(delay_off_sec)
@@ -219,11 +234,13 @@ function M.on_power_event(event)
       return true, nil
     end
     local frame = build_control_frame(last_pwm, flags, 1, delay_gear)
-    return host.hid.write_with_fallback(handle, frame, 250)
+    return write_control_frame(frame, 250)
   elseif event == "resume" then
-    local resume_pwm = has_target and last_pwm or 0
-    local frame = build_control_frame(resume_pwm, normal_flags(), 3, 0)
-    return host.hid.write_with_fallback(handle, frame, 500)
+    if not has_target then
+      return true, nil
+    end
+    local frame = build_control_frame(last_pwm, normal_flags(), 3, 0)
+    return write_control_frame(frame, 500)
   end
   -- logoff / app_exit: do not force shutdown countdown; firmware respects last bit0 flag.
   return true, nil
