@@ -1,6 +1,6 @@
 # FanControl External Device Drivers
 
-External device drivers live under `drivers/<driver-id>/` and install into `<installDir>/drivers/` on the user's machine (separate from functional plugins under `plugins/`).
+Driver source packages live under `drivers/<driver-id>/` in this repository. FanControl installs them in `<installDir>/device-drivers/`, separate from functional plugins in `plugins/` and PawnIO components in `drivers/PawnIO/`.
 
 ## Recommended Runtime: `lua-driver` (Host API v1)
 For standard USB HID (and future BLE / Serial / WiFi) coolers, submit a pure-text Lua driver package (~3–5 KB, zero extra processes, sandboxed inside Core):
